@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="GarageJolusv.OnderhoudService.pipeline.yml" />
+    <File Path="global.json" />
+    <File Path="nuget.config" />
+  </Folder>
+  <Project Path="../GarageJolusv.CommunicationModels/GarageJolusv.CommunicationModels/GarageJolusv.CommunicationModels.csproj" />
+  <Project Path="GarageJolusv.OnderhoudService/GarageJolusv.OnderhoudService.csproj" />
+  <Project Path="GarageJolusv.OnderhoudsService.Test/GarageJolusv.OnderhoudsService.Test.csproj" />
+</Solution>

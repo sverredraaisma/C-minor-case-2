@@ -15,13 +15,14 @@ variables:
   projectPath: $(solutionPath)/GarageJolusv.Portaal
   dockerRegistryServiceConnection: minorRegistry
 
-steps:
+steps:  
   - task: DotNetCoreCLI@2
     displayName: '🔍 Restore'
     inputs:
       command: 'restore'
       projects: '$(solutionPath)/**/*.csproj'
-      feedsToUse: 'select'
+      feedsToUse: config
+      nugetConfigPath: '$(solutionPath)/NuGet.config'
   - task: DotNetCoreCLI@2
     displayName: '🏗️ build'
     inputs:

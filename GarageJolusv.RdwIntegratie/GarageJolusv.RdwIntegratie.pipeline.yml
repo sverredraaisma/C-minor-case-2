@@ -21,7 +21,8 @@ steps:
     inputs:
       command: 'restore'
       projects: '$(solutionPath)/**/*.csproj'
-      feedsToUse: 'select'
+      feedsToUse: config
+      nugetConfigPath: '$(solutionPath)/NuGet.config'
   - task: DotNetCoreCLI@2
     displayName: '🏗️ build'
     inputs:

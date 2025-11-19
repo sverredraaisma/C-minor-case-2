@@ -1,0 +1,20 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net9.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <Folder Include="AutoAdministratieService\Commands\" />
+      <Folder Include="AutoAdministratieService\Events\" />
+      <Folder Include="OnderhoudService\Commands\" />
+      <Folder Include="OnderhoudService\Events\" />
+      <Folder Include="Portaal\Commands\" />
+      <Folder Include="Portaal\Events\" />
+      <Folder Include="RdwIntegratie\Commands\" />
+      <Folder Include="RdwIntegratie\Events\" />
+    </ItemGroup>
+
+</Project>

@@ -1,0 +1,6 @@
+@GarageJolusv.AutoAdministratieService_HostAddress = http://localhost:5188
+
+GET {{GarageJolusv.AutoAdministratieService_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

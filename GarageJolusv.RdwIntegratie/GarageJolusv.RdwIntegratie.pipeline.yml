@@ -1,0 +1,53 @@
+trigger:
+  branches:
+    include:
+      - main
+  paths:
+    include:
+      - GarageJolusv.RdwIntegratie/GarageJolusv.RdwIntegratie/*
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  buildConfig: Release
+  solutionPath: GarageJolusv.RdwIntegratie
+  projectPath: $(solutionPath)/GarageJolusv.RdwIntegratie
+  dockerRegistryServiceConnection: minorRegistry25
+
+steps:
+  - task: DotNetCoreCLI@2
+    displayName: '🔍 Restore'
+    inputs:
+      command: 'restore'
+      projects: '$(solutionPath)/**/*.csproj'
+      feedsToUse: 'select'
+  - task: DotNetCoreCLI@2
+    displayName: '🏗️ build'
+    inputs:
+      command: 'build'
+      projects: '$(solutionPath)/**/*.csproj'
+      arguments: '-c $(buildConfig)'
+  - task: DotNetCoreCLI@2
+    displayName: '🧪 Test'
+    inputs:
+      command: 'test'
+      projects: '$(solutionPath)/**/*.Test.csproj'
+      arguments: '-c $(buildConfig) --no-build'
+  - task: DotNetCoreCLI@2
+    displayName: '📢 Publish'
+    inputs:
+      command: 'publish'
+      publishWebProjects: false
+      projects: '$(projectPath)/*.csproj'
+      arguments: '--no-build -c $(buildConfig) -o $(projectPath)/bin/publish'
+      zipAfterPublish: false
+      modifyOutputPath: false
+  - task: Docker@2
+    displayName: '🚢 Docker build and push'
+    inputs:
+      containerRegistry: $(dockerRegistryServiceConnection)
+      repository: 'garage-jolusv-rdw-integratie'
+      command: 'buildAndPush'
+      Dockerfile: '$(projectPath)/Dockerfile'
+      tags: 'latest'

@@ -8,6 +8,7 @@
 
     <ItemGroup>
       <PackageReference Include="Flurl.Http" Version="4.0.2" />
+      <PackageReference Include="Nijntje" Version="1.0.2" />
     </ItemGroup>
     
     <ItemGroup>

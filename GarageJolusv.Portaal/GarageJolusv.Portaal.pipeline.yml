@@ -13,7 +13,7 @@ variables:
   buildConfig: Release
   solutionPath: GarageJolusv.Portaal
   projectPath: $(solutionPath)/GarageJolusv.Portaal
-  dockerRegistryServiceConnection: minorRegistry25
+  dockerRegistryServiceConnection: minorRegistry
 
 steps:
   - task: DotNetCoreCLI@2

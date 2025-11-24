@@ -1,0 +1,25 @@
+@page "/Administratie/AutosOpTerrein"
+@rendermode InteractiveServer
+<h3 class="display-4 mb-4">Autos Op Terrein</h3>
+
+<div class="container-fluid mt-3">
+    <table class="table table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Kenteken</th>
+                <th>Eigenaar</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var auto in Autos)
+        {
+            <tr>
+                <td class="auto-kenteken">@auto.Kenteken</td>
+                <td class="auto-eigenaar">@auto.NaamEigenaar</td>
+                <td class="auto-status">@auto.Status</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

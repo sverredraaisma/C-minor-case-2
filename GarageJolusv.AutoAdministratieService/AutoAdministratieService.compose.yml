@@ -1,0 +1,29 @@
+services:
+  auto-administratie-service:
+    build: GarageJolusv.AutoAdministratieService
+    container_name: auto-administratie-service
+    environment:
+      AutoAdministratieDB: "Server=auto-administratie-db:5432;Database=AutoAdministratie;User Id=postgres;Password=Geheim_101;"
+      Nijntje_HostName: "garagejolusv-rabbitmq"
+      Nijntje_UserName: "guest"
+      Nijntje_Password: "guest"
+    depends_on:
+      - auto-administratie-db
+    networks:
+      - auto-administratie-net
+      - rabbitmq
+  
+  auto-administratie-db:
+    image: postgres:latest
+    container_name: auto-administratie-db
+    environment:
+      POSTGRES_PASSWORD: Geheim_101
+      POSTGRES_DB: AutoAdministratie
+    ports:
+      -  5002:5432
+    networks:
+      - auto-administratie-net
+
+networks:
+  auto-administratie-net:
+  rabbitmq:

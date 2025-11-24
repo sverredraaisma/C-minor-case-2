@@ -1,0 +1,16 @@
+services:
+  portaal:
+    build: GarageJolusv.Portaal
+    container_name: portaal
+    environment:
+      AutoAdministratieUrl: "http://auto-administratie-service:8080/Auto"
+      Nijntje_HostName: "garagejolusv-rabbitmq"
+      Nijntje_UserName: "guest"
+      Nijntje_Password: "guest"
+    ports:
+      -  5000:8080
+    networks:
+      - rabbitmq
+
+networks:
+  rabbitmq:

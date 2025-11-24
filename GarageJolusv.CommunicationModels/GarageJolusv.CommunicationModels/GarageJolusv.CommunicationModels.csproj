@@ -7,14 +7,15 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <Folder Include="AutoAdministratieService\Commands\" />
-      <Folder Include="AutoAdministratieService\Events\" />
       <Folder Include="OnderhoudService\Commands\" />
-      <Folder Include="OnderhoudService\Events\" />
       <Folder Include="Portaal\Commands\" />
       <Folder Include="Portaal\Events\" />
       <Folder Include="RdwIntegratie\Commands\" />
       <Folder Include="RdwIntegratie\Events\" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Include="Nijntje" Version="1.0.2" />
     </ItemGroup>
 
 </Project>

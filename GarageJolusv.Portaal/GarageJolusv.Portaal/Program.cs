@@ -1,6 +1,18 @@
+using GarageJolusv.Portaal.Agents;
 using GarageJolusv.Portaal.Components;
 
 var builder = WebApplication.CreateBuilder(args);
+
+var agentUrls = builder.Configuration.GetSection("AgentUrls").Get<Dictionary<string, string>>();
+string GetAgentUrl(string agentName)
+{
+    return Environment.GetEnvironmentVariable(agentName + "Url") ?? 
+           agentUrls?[agentName] ?? 
+           throw new Exception($"{agentName}Agent Url not found");
+}
+
+builder.Services.AddSingleton(new AgentUrl<AutoAdministratieAgent>(GetAgentUrl("AutoAdministratie")));
+builder.Services.AddScoped<IAutoAdministratieAgent, AutoAdministratieAgent>();
 
 // Add services to the container.
 builder.Services.AddRazorComponents()
@@ -26,3 +38,4 @@ app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
 
 app.Run();
+return;

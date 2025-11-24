@@ -26,7 +26,6 @@
 
     <ItemGroup>
       <ProjectReference Include="..\..\GarageJolusv.CommunicationModels\GarageJolusv.CommunicationModels\GarageJolusv.CommunicationModels.csproj" />
-      <ProjectReference Include="..\GarageJolusv.AutoAdministratieService.Test\GarageJolusv.AutoAdministratieService.Test.csproj" />
     </ItemGroup>
 
 </Project>

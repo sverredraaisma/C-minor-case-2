@@ -1,0 +1,33 @@
+@page "/Administratie/OnderhoudsopdrachtFormulier"
+@rendermode InteractiveServer
+<h3>Onderhoudsopdracht Formulier</h3>
+
+<EditForm Model="Onderhoudsopdracht" OnValidSubmit="Submit" FormName="ImportForm" class="container mt-4">
+    <DataAnnotationsValidator/>
+    <div class="mb-3 kenteken-input">
+        <ValidationMessage For="() => Onderhoudsopdracht!.Kenteken" class="text-danger"/>
+        <label class="form-label d-block">
+            Kenteken:
+            <InputText @bind-Value="Onderhoudsopdracht!.Kenteken" class="form-control"/>
+        </label>
+    </div>
+    <div class="mb-3 eigenaar-input">
+        <ValidationMessage For="() => Onderhoudsopdracht!.NaamEigenaar" class="text-danger"/>
+        <label class="form-label d-block">
+            Naam van eigenaar:
+            <InputText @bind-Value="Onderhoudsopdracht!.NaamEigenaar" class="form-control"/>
+        </label>
+    </div>
+    <div class="mb-3 kilometerstand-input">
+        <ValidationMessage For="() => Onderhoudsopdracht!.Kilometerstand" class="text-danger"/>
+        <label class="form-label d-block">
+            Kilometerteller stand:
+            <InputNumber @bind-Value="Onderhoudsopdracht!.Kilometerstand" class="form-control"/>
+        </label>
+    </div>
+    <button type="submit" class="btn btn-primary">Invoeren</button>
+    @if (ResultMessage != null)
+    {
+        <p class="alert @(ResultSuccess ? "alert-success" : "alert-danger") mt-3 result-message">@ResultMessage</p>
+    }
+</EditForm>

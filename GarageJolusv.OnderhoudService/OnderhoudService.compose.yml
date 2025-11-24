@@ -1,0 +1,15 @@
+services:
+  onderhoud-db:
+    image: postgres:latest
+    container_name: garagejolusv-onderhoud-db
+    environment:
+      POSTGRES_USER: onderhoud
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: onderhouddb
+    ports:
+      - "5432:5432"
+    volumes:
+      - onderhoud-data:/var/lib/postgresql/data
+
+volumes:
+  onderhoud-data:

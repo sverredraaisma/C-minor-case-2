@@ -26,7 +26,7 @@ public class RdwConnectionServiceTests
             AutoId = Guid.NewGuid(),
             Kenteken = "BV-11-EG",
             NaamEigenaar = "A. Eigenaar",
-            KilometerStand = 12345,
+            Kilometerstand = 12345,
             Keuringsdatum = new DateTime(2020, 12, 1)
         };
         var content = new XmlParsingService().BuildXmlKeuringVerzoek(onderhoudsOpdrachtEvent);

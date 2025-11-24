@@ -16,7 +16,7 @@ public class XmlParsingServiceTests
             AutoId = Guid.NewGuid(),
             Kenteken = "BV-01-EG",
             NaamEigenaar = "A. Eigenaar",
-            KilometerStand = 12345,
+            Kilometerstand = 12345,
             Keuringsdatum = new DateTime(2020, 1, 1)
         };
         var sut = new XmlParsingService();
@@ -43,7 +43,7 @@ public class XmlParsingServiceTests
             AutoId = Guid.NewGuid(),
             Kenteken = "BV-01-EG",
             NaamEigenaar = "A. Eigenaar",
-            KilometerStand = 12345,
+            Kilometerstand = 12345,
             Keuringsdatum = new DateTime(2020, 1, 1)
         };
         var sut = new XmlParsingService();
@@ -62,7 +62,7 @@ public class XmlParsingServiceTests
         Assert.Equal("personenauto", voertuig!.Attribute("type")!.Value);
 
         Assert.Equal(onderhoudsOpdrachtEvent.Kenteken, voertuig.Element(rdw + "kenteken")!.Value);
-        Assert.Equal(onderhoudsOpdrachtEvent.KilometerStand.ToString(), voertuig.Element(rdw + "kilometerstand")!.Value);
+        Assert.Equal(onderhoudsOpdrachtEvent.Kilometerstand.ToString(), voertuig.Element(rdw + "kilometerstand")!.Value);
         Assert.Equal(onderhoudsOpdrachtEvent.NaamEigenaar, voertuig.Element(rdw + "naam")!.Value);
     }
 
@@ -83,7 +83,7 @@ public class XmlParsingServiceTests
             AutoId = Guid.NewGuid(),
             Kenteken = "BV-01-EG",
             NaamEigenaar = "A. Eigenaar",
-            KilometerStand = 12345,
+            Kilometerstand = 12345,
             Keuringsdatum = new DateTime(2020, 1, 1)
         };
         

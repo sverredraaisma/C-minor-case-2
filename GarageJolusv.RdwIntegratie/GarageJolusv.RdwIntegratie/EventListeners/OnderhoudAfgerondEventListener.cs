@@ -10,20 +10,26 @@ public class OnderhoudAfgerondEventListener(
     IXmlParsingService xmlParsingService,
     IRdwConnectionService connectionService, 
     IKeuringResultaatPublisher keuringResultaatPublisher,
+    IFileStorageService fileStorageService,
     ILogger<OnderhoudAfgerondEventListener> logger): IOnderhoudAfgerondEventListener
 {
 
     [Handler("GarageJolusv.OnderhoudService.OnderhoudOpdrachtAfgerond.Apk")]
-    public async Task ApkKeuringHandler(OnderhoudsopdrachtAfgerond eventArg)
+    public async Task ApkKeuringHandler(OnderhoudsopdrachtAfgerond eventArgs)
     {
         try
         {
-            var keuringVerzoek = xmlParsingService.BuildXmlKeuringVerzoek(eventArg);
-            var aanvraagResponse = await connectionService.SendKeuringVerzoekAsync(keuringVerzoek);
-            var isSelectedForSteekproef = xmlParsingService.IsSelectedForSteekproef(aanvraagResponse);
+            var keuringVerzoek = xmlParsingService.BuildXmlKeuringVerzoek(eventArgs);
+            var registrationId = fileStorageService.SaveRegistrationFile(keuringVerzoek, eventArgs);
+            
+            var aanvraagReactie = await connectionService.SendKeuringVerzoekAsync(keuringVerzoek);
+            var isSelectedForSteekproef = xmlParsingService.IsSelectedForSteekproef(aanvraagReactie);
+            
+            fileStorageService.SaveAanvraagReactieFile(aanvraagReactie, eventArgs, registrationId, isSelectedForSteekproef);
+            
             keuringResultaatPublisher.PublishKeuringVerzoekResultaat(
-                eventArg.CorrelationId, 
-                eventArg.AutoId, 
+                eventArgs.CorrelationId, 
+                eventArgs.AutoId, 
                 isSelectedForSteekproef).Wait();
         }
         catch (HttpRequestException httpEx)

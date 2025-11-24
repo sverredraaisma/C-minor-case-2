@@ -4,5 +4,5 @@ namespace GarageJolusv.RdwIntegratie.EventListeners;
 
 public interface IOnderhoudAfgerondEventListener
 {
-    public Task ApkKeuringHandler(OnderhoudsopdrachtAfgerond eventArg);
+    public Task ApkKeuringHandler(OnderhoudsopdrachtAfgerond eventArgs);
 }

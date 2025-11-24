@@ -1,0 +1,15 @@
+using GarageJolusv.RdwIntegratie.Models;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+
+namespace GarageJolusv.RdwIntegratie.EFMappings;
+
+public class AutoConfiguration: IEntityTypeConfiguration<Auto>
+{
+    public void Configure(EntityTypeBuilder<Auto> builder)
+    {
+        builder.HasKey(a => a.Id);
+        builder.Property(a => a.NaamEigenaar).IsRequired().HasMaxLength(200);
+        builder.Property(a => a.Kenteken).IsRequired().HasMaxLength(20);
+    }
+}

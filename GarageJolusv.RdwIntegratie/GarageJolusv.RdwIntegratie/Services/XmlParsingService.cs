@@ -26,7 +26,7 @@ public class XmlParsingService: IXmlParsingService
                         new XElement(Rdw + "voertuig",
                             new XAttribute("type", "personenauto"),
                             new XElement(Rdw + "kenteken", eventArg.Kenteken),
-                            new XElement(Rdw + "kilometerstand", eventArg.KilometerStand),
+                            new XElement(Rdw + "kilometerstand", eventArg.Kilometerstand),
                             new XElement(Rdw + "naam", eventArg.NaamEigenaar)),
                         new XElement(Apk + "keuringsdatum", eventArg.Keuringsdatum.ToString("yyyy-MM-dd")),
                         new XElement(Apk + "keuringsinstantie", 

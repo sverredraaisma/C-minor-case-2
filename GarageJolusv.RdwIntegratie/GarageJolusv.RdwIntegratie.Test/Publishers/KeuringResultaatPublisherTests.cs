@@ -22,7 +22,7 @@ public class KeuringResultaatPublisherTests
 
         publisherMock.Verify(
             x => x.PublishAsync(
-                "GarageJoLuSv.Rdwintegratie.KeuringRegistratieAfgerond",
+                "GarageJolusv.RdwIntegratie.KeuringRegistratieAfgerond",
                 It.IsAny<KeuringRegistratieAfgerond>()),
             Times.Once);
     }
@@ -57,7 +57,7 @@ public class KeuringResultaatPublisherTests
 
         publisherMock.Verify(
             x => x.PublishAsync(
-                "GarageJoLuSv.Rdwintegratie.KeuringRegistratieAfgerond",
+                "GarageJolusv.RdwIntegratie.KeuringRegistratieAfgerond",
                 It.IsAny<KeuringRegistratieAfgerond>()),
             Times.Once);
     }

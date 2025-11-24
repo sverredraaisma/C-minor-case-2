@@ -18,13 +18,14 @@ public class OnderhoudAfgerondEventListenerTests
         var parserMock = new Mock<IXmlParsingService>();
         var connectionMock = new Mock<IRdwConnectionService>();
         var publisherMock = new Mock<IKeuringResultaatPublisher>();
+        var fileStorageServiceMock = new Mock<IFileStorageService>();
         var loggerMock = new Mock<ILogger<OnderhoudAfgerondEventListener>>();
         var onderhoudsOpdrachtEvent = new OnderhoudsopdrachtAfgerond(Guid.NewGuid())
         {
             AutoId = Guid.NewGuid(),
             Kenteken = "13-BS-RD",
             NaamEigenaar = "Arend Dnera",
-            KilometerStand = 12000,
+            Kilometerstand = 12000,
             Keuringsdatum = DateTime.ParseExact("21-10-2025", "dd-MM-yyyy", null)
 
         };
@@ -33,6 +34,7 @@ public class OnderhoudAfgerondEventListenerTests
             parserMock.Object, 
             connectionMock.Object,
             publisherMock.Object, 
+            fileStorageServiceMock.Object,
             loggerMock.Object);
         
         // Act
@@ -59,13 +61,14 @@ public class OnderhoudAfgerondEventListenerTests
         
         var connectionMock = new Mock<IRdwConnectionService>();
         var publisherMock = new Mock<IKeuringResultaatPublisher>();
+        var fileStorageServiceMock = new Mock<IFileStorageService>();
         var loggerMock = new Mock<ILogger<OnderhoudAfgerondEventListener>>();
         var onderhoudsOpdrachtEvent = new OnderhoudsopdrachtAfgerond(Guid.NewGuid())
         {
             AutoId = Guid.NewGuid(),
             Kenteken = "13-BS-RD",
             NaamEigenaar = "Arend Dnera",
-            KilometerStand = 12000,
+            Kilometerstand = 12000,
             Keuringsdatum = DateTime.ParseExact("21-10-2025", "dd-MM-yyyy", null)
 
         };
@@ -73,7 +76,8 @@ public class OnderhoudAfgerondEventListenerTests
         var sut = new OnderhoudAfgerondEventListener(
             parserMock.Object, 
             connectionMock.Object,
-            publisherMock.Object, 
+            publisherMock.Object,
+            fileStorageServiceMock.Object,
             loggerMock.Object);
         
         // Act
@@ -108,6 +112,7 @@ public class OnderhoudAfgerondEventListenerTests
                 It.IsAny<XDocument>()))
             .ReturnsAsync(xmlResult);
         
+        var fileStorageServiceMock = new Mock<IFileStorageService>();
         var publisherMock = new Mock<IKeuringResultaatPublisher>();
         var loggerMock = new Mock<ILogger<OnderhoudAfgerondEventListener>>();
         var onderhoudsOpdrachtEvent = new OnderhoudsopdrachtAfgerond(Guid.NewGuid())
@@ -115,7 +120,7 @@ public class OnderhoudAfgerondEventListenerTests
             AutoId = Guid.NewGuid(),
             Kenteken = "13-BS-RD",
             NaamEigenaar = "Arend Dnera",
-            KilometerStand = 12000,
+            Kilometerstand = 12000,
             Keuringsdatum = DateTime.ParseExact("21-10-2025", "dd-MM-yyyy", null)
 
         };
@@ -123,7 +128,8 @@ public class OnderhoudAfgerondEventListenerTests
         var sut = new OnderhoudAfgerondEventListener(
             parserMock.Object, 
             connectionMock.Object,
-            publisherMock.Object, 
+            publisherMock.Object,
+            fileStorageServiceMock.Object,
             loggerMock.Object);
         
         // Act
@@ -158,6 +164,7 @@ public class OnderhoudAfgerondEventListenerTests
                 It.IsAny<XDocument>()))
             .ReturnsAsync(xmlResult);
         
+        var fileStorageServiceMock = new Mock<IFileStorageService>();
         var publisherMock = new Mock<IKeuringResultaatPublisher>();
         var loggerMock = new Mock<ILogger<OnderhoudAfgerondEventListener>>();
         var onderhoudsOpdrachtEvent = new OnderhoudsopdrachtAfgerond(Guid.NewGuid())
@@ -165,7 +172,7 @@ public class OnderhoudAfgerondEventListenerTests
             AutoId = Guid.NewGuid(),
             Kenteken = "13-BS-RD",
             NaamEigenaar = "Arend Dnera",
-            KilometerStand = 12000,
+            Kilometerstand = 12000,
             Keuringsdatum = DateTime.ParseExact("21-10-2025", "dd-MM-yyyy", null)
 
         };
@@ -174,6 +181,7 @@ public class OnderhoudAfgerondEventListenerTests
             parserMock.Object, 
             connectionMock.Object,
             publisherMock.Object, 
+            fileStorageServiceMock.Object,
             loggerMock.Object);
         
         // Act
@@ -210,6 +218,7 @@ public class OnderhoudAfgerondEventListenerTests
                 It.IsAny<XDocument>()))
             .ReturnsAsync(xmlResult);
         
+        var fileStorageServiceMock = new Mock<IFileStorageService>();
         var publisherMock = new Mock<IKeuringResultaatPublisher>();
         var loggerMock = new Mock<ILogger<OnderhoudAfgerondEventListener>>();
         var onderhoudsOpdrachtEvent = new OnderhoudsopdrachtAfgerond(Guid.NewGuid())
@@ -217,7 +226,7 @@ public class OnderhoudAfgerondEventListenerTests
             AutoId = Guid.NewGuid(),
             Kenteken = "13-BS-RD",
             NaamEigenaar = "Arend Dnera",
-            KilometerStand = 12000,
+            Kilometerstand = 12000,
             Keuringsdatum = DateTime.ParseExact("21-10-2025", "dd-MM-yyyy", null)
 
         };
@@ -226,6 +235,7 @@ public class OnderhoudAfgerondEventListenerTests
             parserMock.Object, 
             connectionMock.Object,
             publisherMock.Object, 
+            fileStorageServiceMock.Object,
             loggerMock.Object);
         
         // Act
@@ -240,32 +250,3 @@ public class OnderhoudAfgerondEventListenerTests
             Times.Once);
     }
 }
-
-// [EventListener]
-//     [Handler("GarageJolusv.OnderhoudService.OnderhoudOpdrachtAfgerond.apk")]
-//     public async Task ApkKeuringHandler(OnderhoudsopdrachtAfgerond eventArg)
-//     {
-//         try
-//         {
-//             keuringResultaatPublisher.PublishKeuringVerzoekResultaat(
-//                 eventArg.CorrelationId, 
-//                 eventArg.AutoId, 
-//                 isSelectedForSteekproef).Wait();
-//         }
-//         catch (HttpRequestException httpEx)
-//         {
-//             logger.LogError(httpEx, "HTTP request failed: {message}", httpEx.Message);
-//             throw;
-//         }
-//         catch (System.Xml.XmlException xmlEx)
-//         {
-//             logger.LogError(xmlEx, "Response is not valid XML: {message}", xmlEx.Message);
-//             throw;
-//         }
-//         catch (Exception ex)
-//         {
-//             logger.LogError(ex, "Unexpected error sending keuringsverzoek: {message}", ex.Message);
-//             throw;
-//         }
-//     }
-// }

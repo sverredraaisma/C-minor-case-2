@@ -32,7 +32,10 @@
 
         "Keuringsinstantie:Kvk": "30135370",
         "Keuringsinstantie:GarageNaam": "Garage Voorbeeld B.V",
-        "Keuringsinstantie:GaragePlaats": "Wijk bij Voorbeeld"
+        "Keuringsinstantie:GaragePlaats": "Wijk bij Voorbeeld",
+        
+        "VerzoekenPath": "./registratie-verzoeken",
+        "ReactiesPath": "./registratie-reacties"
       }
     }
   }

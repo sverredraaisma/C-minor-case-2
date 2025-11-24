@@ -11,7 +11,10 @@
       <Folder Include="Portaal\Commands\" />
       <Folder Include="Portaal\Events\" />
       <Folder Include="RdwIntegratie\Commands\" />
-      <Folder Include="RdwIntegratie\Events\" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Include="Nijntje" Version="1.0.2" />
     </ItemGroup>
 
     <ItemGroup>

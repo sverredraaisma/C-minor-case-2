@@ -1,0 +1,5 @@
+{
+  "stryker-config": {
+    "project": "GarageJolusv.RdwIntegratie/GarageJolusv.RdwIntegratie.csproj"
+  }
+}

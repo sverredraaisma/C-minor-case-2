@@ -1,0 +1,5 @@
+{
+  "stryker-config": {
+    "project": "GarageJolusv.AutoAdministratieService/GarageJolusv.AutoAdministratieService.csproj"
+  }
+}

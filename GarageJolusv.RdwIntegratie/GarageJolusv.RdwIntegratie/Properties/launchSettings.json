@@ -7,7 +7,15 @@
       "launchBrowser": false,
       "applicationUrl": "http://localhost:5017",
       "environmentVariables": {
-        "ASPNETCORE_ENVIRONMENT": "Development"
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "Nijntje_ExchangeName": "GarageJolusv",
+        "Nijntje_QueueName": "GarageJolusv.RdwIntegratie",
+        "Nijntje_UserName": "admin",
+        "Nijntje_Password": "admin",
+
+        "Keuringsinstantie:Kvk": "30135370",
+        "Keuringsinstantie:GarageNaam": "Garage Voorbeeld B.V",
+        "Keuringsinstantie:GaragePlaats": "Wijk bij Voorbeeld"
       }
     },
     "https": {
@@ -16,7 +24,15 @@
       "launchBrowser": false,
       "applicationUrl": "https://localhost:7299;http://localhost:5017",
       "environmentVariables": {
-        "ASPNETCORE_ENVIRONMENT": "Development"
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "Nijntje_ExchangeName": "GarageJolusv",
+        "Nijntje_QueueName": "GarageJolusv.RdwIntegratie",
+        "Nijntje_UserName": "admin",
+        "Nijntje_Password": "admin",
+
+        "Keuringsinstantie:Kvk": "30135370",
+        "Keuringsinstantie:GarageNaam": "Garage Voorbeeld B.V",
+        "Keuringsinstantie:GaragePlaats": "Wijk bij Voorbeeld"
       }
     }
   }

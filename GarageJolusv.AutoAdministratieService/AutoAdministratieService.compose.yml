@@ -4,11 +4,16 @@ services:
     container_name: auto-administratie-service
     environment:
       AutoAdministratieDB: "Server=auto-administratie-db:5432;Database=AutoAdministratie;User Id=postgres;Password=Geheim_101;"
+      Nijntje_ExchangeName: "GarageJolusv"
+      Nijntje_QueueName: "AutoAdministratieService"
       Nijntje_HostName: "garagejolusv-rabbitmq"
       Nijntje_UserName: "guest"
       Nijntje_Password: "guest"
+      ASPNETCORE_ENVIRONMENT: "Development"
     depends_on:
       - auto-administratie-db
+    ports:
+      - "5101:8080"
     networks:
       - auto-administratie-net
       - rabbitmq

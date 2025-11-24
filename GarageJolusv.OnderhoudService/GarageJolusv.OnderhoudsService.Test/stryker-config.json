@@ -1,0 +1,8 @@
+{
+  "stryker-config": {
+    "project": "GarageJolusv.OnderhoudService/GarageJolusv.OnderhoudService.csproj",
+    "mutate": [
+      "!**/Migrations/**/*.cs"
+    ]
+  }
+}

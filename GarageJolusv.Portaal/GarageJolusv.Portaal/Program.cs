@@ -12,7 +12,9 @@ string GetAgentUrl(string agentName)
 }
 
 builder.Services.AddSingleton(new AgentUrl<AutoAdministratieAgent>(GetAgentUrl("AutoAdministratie")));
+builder.Services.AddSingleton(new AgentUrl<OnderhoudAgent>(GetAgentUrl("Onderhoud")));
 builder.Services.AddScoped<IAutoAdministratieAgent, AutoAdministratieAgent>();
+builder.Services.AddScoped<IOnderhoudAgent, OnderhoudAgent>();
 
 // Add services to the container.
 builder.Services.AddRazorComponents()

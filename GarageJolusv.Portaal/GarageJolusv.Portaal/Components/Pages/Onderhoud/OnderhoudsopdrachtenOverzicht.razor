@@ -1,0 +1,49 @@
+﻿@page "/Onderhoud/Overzicht"
+@rendermode InteractiveServer
+@using GarageJolusv.Portaal.Models.Onderhoud
+
+<PageTitle>Overzicht van Onderhoudsopdrachten</PageTitle>
+
+@if (onderhoudsopdrachten == null || onderhoudsopdrachten.Count() == 0)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <div class="container-fluid mt-3">
+        <table class="table table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Kenteken</th>
+                    <th>Naam Eigenaar</th>
+                    <th>Kilometerstand</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var opdracht in onderhoudsopdrachten)
+                {
+                    <tr>
+                        <td>@opdracht.Kenteken</td>
+                        <td>@opdracht.NaamEigenaar</td>
+                        <td>@opdracht.Kilometerstand</td>
+                        <td>
+                            <button class="btn btn-primary" @onclick="() => AfrondenOnderhoudsopdracht(opdracht.AutoId)">
+                                Afronden
+                            </button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+@if (ResultSuccess != null)
+{
+    <p class="alert @(ResultSuccess.Value ? "alert-success" : "alert-danger") mt-3 result-message">
+        @(ResultSuccess.Value ? "Onderhoudsopdracht succesvol afgerond." : "Fout bij het afronden van de onderhoudsopdracht.")
+    </p>
+}
+
+
+

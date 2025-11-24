@@ -1,4 +1,4 @@
-using Nijntje.Events;
+﻿using Nijntje.Events;
 
 namespace GarageJolusv.CommunicationModels.OnderhoudService.Events;
 
@@ -17,6 +17,6 @@ public class OnderhoudsopdrachtAfgerond(Guid correlationId) : DomainEvent(correl
     public required Guid AutoId { get; init; }
     public required string Kenteken { get; init; }
     public required string NaamEigenaar { get; init; }
-    public required uint KilometerStand { get; init; }
+    public required uint Kilometerstand { get; init; }
     public required DateTime Keuringsdatum { get; init; }
 }

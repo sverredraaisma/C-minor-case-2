@@ -1,23 +1,31 @@
 ﻿using GarageJolusv.CommunicationModels.AutoAdministratieService.Events;
 using GarageJolusv.OnderhoudService.Models;
+using GarageJolusv.OnderhoudService.Services;
 using Nijntje.Builder;
-
-namespace GarageJolusv.OnderhoudService.EventListeners;
+namespace GarageJolusv.OnderhoudService.Listeners;
 
 [EventListener]
 public class OnderhoudspdrachtEventListener
 {
-    [Handler(topic: "GarageJolusv.AutoAdministratieService.OnderhoudOpdrachtSubmitted")]
+    private readonly IOnderhoudsopdrachtService _onderhoudsopdrachtService;
+    private readonly ILogger<OnderhoudspdrachtEventListener> _logger;
+    public OnderhoudspdrachtEventListener(IOnderhoudsopdrachtService onderhoudsopdrachtService, ILogger<OnderhoudspdrachtEventListener> logger)
+    {
+        _onderhoudsopdrachtService = onderhoudsopdrachtService;
+        _logger = logger;
+    }
+
+    [Handler(topic: "GarageJolusv.AutoAdministratieService.OnderhoudsopdrachtSubmitted")]
     public void OnderhoudOpdrachtSubmitted(OnderhoudsopdrachtSubmitted onderhoudsopdrachtSubmitted)
     {
+        _logger.LogInformation("Received OnderhoudsopdrachtSubmitted event for AutoId: {AutoId}", onderhoudsopdrachtSubmitted.AutoId);
         var onderhoudsopdracht = new Onderhoudsopdracht
         {
             AutoId = onderhoudsopdrachtSubmitted.AutoId,
             Kenteken = onderhoudsopdrachtSubmitted.Kenteken,
-            EigenaarNaam = onderhoudsopdrachtSubmitted.EigenaarNaam,
-            Kilometerteller = onderhoudsopdrachtSubmitted.Kilometerteller
+            NaamEigenaar = onderhoudsopdrachtSubmitted.NaamEigenaar,
+            Kilometerstand = onderhoudsopdrachtSubmitted.Kilometerstand
         };
-
-        // Opslaan in database via service?
+        _onderhoudsopdrachtService.CreateOnderhoudsopdracht(onderhoudsopdracht);
     }
 }

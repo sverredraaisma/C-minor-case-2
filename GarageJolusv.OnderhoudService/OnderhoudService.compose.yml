@@ -7,9 +7,36 @@ services:
       POSTGRES_PASSWORD: secret
       POSTGRES_DB: onderhouddb
     ports:
-      - "5432:5432"
+      - "54321:5432"
     volumes:
       - onderhoud-data:/var/lib/postgresql/data
+    networks:
+      - onderhoud-net
+
+  onderhoud-service:
+    build:
+      context: ./GarageJolusv.OnderhoudService
+      dockerfile: Dockerfile
+    container_name: garagejolusv-onderhoud-service
+    environment:
+      OnderhoudDb: "Host=onderhoud-db:5432;Database=onderhouddb;Username=onderhoud;Password=secret;"
+      Nijntje_HostName: "garagejolusv-rabbitmq"
+      Nijntje_ExchangeName: "GarageJolusv"
+      Nijntje_QueueName: "OnderhoudService"
+      Nijntje_UserName: "guest"
+      Nijntje_Password: "guest"
+      ASPNETCORE_ENVIRONMENT: "Development"
+    ports:
+      - "5102:8080"
+    depends_on:
+      - onderhoud-db
+    networks:
+      - onderhoud-net
+      - rabbitmq 
 
 volumes:
   onderhoud-data:
+  
+networks:
+  onderhoud-net:
+  rabbitmq:

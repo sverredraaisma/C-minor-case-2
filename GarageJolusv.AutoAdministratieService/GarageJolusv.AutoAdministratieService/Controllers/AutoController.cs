@@ -1,6 +1,6 @@
 using GarageJolusv.AutoAdministratieService.Models;
-using GarageJolusv.AutoAdministratieService.Publishers;
 using GarageJolusv.AutoAdministratieService.Repositories;
+using GarageJolusv.AutoAdministratieService.Services;
 using GarageJolusv.CommunicationModels.AutoAdministratieService.Commands.Onderhoudsopdracht;
 using Microsoft.AspNetCore.Mvc;
 
@@ -10,7 +10,7 @@ namespace GarageJolusv.AutoAdministratieService.Controllers;
 [Route("[controller]")]
 public class AutoController(
     IAutoRepository autoRepository,
-    IOnderhoudsopdrachtPublisher publisher
+    IOnderhoudsopdrachtService onderhoudsopdrachtService
     ) : ControllerBase
 {
     [HttpPost("CreateOnderhoudsopdracht")]
@@ -22,26 +22,9 @@ public class AutoController(
             Success = false
         };
         
-        string message;
-        var auto = autoRepository.GetAutoByKenteken(command.Kenteken);
-        if (auto == null || auto.NaamEigenaar != command.NaamEigenaar)
-        {
-            auto = new Auto
-            {
-                NaamEigenaar = command.NaamEigenaar,
-                Kenteken = command.Kenteken
-            };
-            autoRepository.AddAuto(auto);
-            
-            message = "Nieuwe auto geregistreerd";
-        } else message = "Bestaande auto gekoppeld";
-        
-        await publisher.PublishOnderhoudsopdrachtSubmitted(auto, new Onderhoudsopdracht {Kilometerstand = command.Kilometerstand});
-        autoRepository.UpdateAutoStatus(auto.Id, AutoStatus.Aangemeld);
-        
         return new CreateOnderhoudsopdrachtResponse
         {
-            Message = message,
+            Message = await onderhoudsopdrachtService.HandleNewOnderhoudsopdrachtRequest(command),
             Success = true
         };
     }

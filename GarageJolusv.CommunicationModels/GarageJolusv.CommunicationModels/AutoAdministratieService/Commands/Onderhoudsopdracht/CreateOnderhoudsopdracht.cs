@@ -2,6 +2,16 @@ using System.ComponentModel.DataAnnotations;
 
 namespace GarageJolusv.CommunicationModels.AutoAdministratieService.Commands.Onderhoudsopdracht;
 
+/// <summary>
+/// Command to create een Onderhoudsopdracht on een Auto. <br/>
+/// Usable on endpoint <c>/Auto/CreateOnderhoudsopdracht</c>.<br/>
+/// <br/>
+/// <b>Possible Responses:</b>
+/// <list type="bullet">
+/// <item><term>Successful: </term><description><see cref="CreateOnderhoudsopdrachtResponse"/></description></item>
+/// <item><term>Error: </term><description><see cref="CreateOnderhoudsopdrachtResponse"/></description></item>
+/// </list>
+/// </summary>
 public record CreateOnderhoudsopdracht
 {
     [StringLength(20)]

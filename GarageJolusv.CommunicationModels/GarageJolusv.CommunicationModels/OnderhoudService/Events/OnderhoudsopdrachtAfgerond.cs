@@ -1,4 +1,4 @@
-﻿using Nijntje.Events;
+using Nijntje.Events;
 
 namespace GarageJolusv.CommunicationModels.OnderhoudService.Events;
 

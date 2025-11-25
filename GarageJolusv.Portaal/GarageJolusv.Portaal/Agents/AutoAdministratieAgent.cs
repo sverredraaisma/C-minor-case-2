@@ -1,6 +1,6 @@
 using Flurl;
 using Flurl.Http;
-using GarageJolusv.CommunicationModels.AutoAdministratieService.Commands;
+using GarageJolusv.CommunicationModels.AutoAdministratieService.Models;
 using GarageJolusv.CommunicationModels.AutoAdministratieService.Commands.Onderhoudsopdracht;
 using GarageJolusv.Portaal.Models.Administratie;
 

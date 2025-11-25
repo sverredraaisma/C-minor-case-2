@@ -1,6 +1,6 @@
 using System.Text.Json;
 using Flurl.Http.Testing;
-using GarageJolusv.CommunicationModels.AutoAdministratieService.Commands;
+using GarageJolusv.CommunicationModels.AutoAdministratieService.Models;
 using GarageJolusv.CommunicationModels.AutoAdministratieService.Commands.Onderhoudsopdracht;
 using GarageJolusv.Portaal.Agents;
 using GarageJolusv.Portaal.Models.Administratie;

@@ -1,4 +1,5 @@
 @page "/Administratie/OnderhoudsopdrachtFormulier"
+@using GarageJolusv.CommunicationModels.AutoAdministratieService.Models
 @rendermode InteractiveServer
 <h3>Onderhoudsopdracht Formulier</h3>
 
@@ -18,11 +19,58 @@
             <InputText @bind-Value="Onderhoudsopdracht!.NaamEigenaar" class="form-control"/>
         </label>
     </div>
+    <div class="mb-3 telefoonnummer-input">
+        <ValidationMessage For="() => Onderhoudsopdracht!.Telefoonnummer" class="text-danger"/>
+        <label class="form-label d-block">
+            Telefoonnummer:
+            <InputText @bind-Value="Onderhoudsopdracht!.Telefoonnummer" class="form-control"/>
+        </label>
+    </div>
     <div class="mb-3 kilometerstand-input">
         <ValidationMessage For="() => Onderhoudsopdracht!.Kilometerstand" class="text-danger"/>
         <label class="form-label d-block">
             Kilometerteller stand:
             <InputNumber @bind-Value="Onderhoudsopdracht!.Kilometerstand" class="form-control"/>
+        </label>
+    </div>
+    <div class="mb-3 merk-input">
+        <ValidationMessage For="() => Onderhoudsopdracht!.Merk" class="text-danger"/>
+        <label class="form-label d-block">
+            Merk:
+            <InputText @bind-Value="Onderhoudsopdracht!.Merk" class="form-control"/>
+        </label>
+    </div>
+    <div class="mb-3 type-input">
+        <ValidationMessage For="() => Onderhoudsopdracht!.Type" class="text-danger"/>
+        <label class="form-label d-block">
+            Type:
+            <InputText @bind-Value="Onderhoudsopdracht!.Type" class="form-control"/>
+        </label>
+    </div>
+    <div class="mb-3 motor-type-input">
+        <ValidationMessage For="() => Onderhoudsopdracht!.MotorType" class="text-danger"/>
+        <label class="form-label d-block">
+            Motor type:
+            <InputSelect @bind-Value="Onderhoudsopdracht!.MotorType" class="form-control">
+                <option value="">Selecteer een motor type</option>
+                <option value="@MotorTypes.Benzine">Benzine</option>
+                <option value="@MotorTypes.Hybride">Hybride</option>
+                <option value="@MotorTypes.Elektrisch">Elektrisch</option>
+            </InputSelect>
+        </label>
+    </div>
+    <div class="mb-3 onderhoudsomschrijving-input">
+        <ValidationMessage For="() => Onderhoudsopdracht!.Onderhoudsomschrijving" class="text-danger"/>
+        <label class="form-label d-block">
+            Onderhoudsomschrijving:
+            <InputText @bind-Value="Onderhoudsopdracht!.Onderhoudsomschrijving" class="form-control"/>
+        </label>
+    </div>
+    <div class="mb-3 is-apk-keuring-input">
+        <ValidationMessage For="() => Onderhoudsopdracht!.IsApkKeuring" class="text-danger"/>
+        <label class="form-label d-block">
+            Is APK keuring:
+            <InputCheckbox @bind-Value="Onderhoudsopdracht!.IsApkKeuring" class="form-control"/>
         </label>
     </div>
     <button type="submit" class="btn btn-primary">Invoeren</button>

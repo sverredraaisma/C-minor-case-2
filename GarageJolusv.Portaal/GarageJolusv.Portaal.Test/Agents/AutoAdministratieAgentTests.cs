@@ -6,6 +6,7 @@ using GarageJolusv.Portaal.Agents;
 using GarageJolusv.Portaal.Models.Administratie;
 using Microsoft.Extensions.Logging;
 using Moq;
+using AutoStatus = GarageJolusv.Portaal.Models.Administratie.AutoStatus;
 
 namespace GarageJolusv.Portaal.Test.Agents;
 
@@ -36,13 +37,25 @@ public class AutoAdministratieAgentTests : IDisposable
         {
             Kenteken = "123456789",
             NaamEigenaar = "<NAME>",
-            Kilometerstand = 123456
+            Kilometerstand = 123456,
+            Telefoonnummer = "0612345678",
+            Merk = "Merk",
+            Type = "Type",
+            MotorType = MotorTypes.Elektrisch,
+            Onderhoudsomschrijving = "Onderhoudsomschrijving",
+            IsApkKeuring = true
         };
         var expectedCommand = new CreateOnderhoudsopdracht
         {
             Kenteken = "123456789",
             NaamEigenaar = "<NAME>",
-            Kilometerstand = 123456
+            Kilometerstand = 123456,
+            Telefoonnummer = "0612345678",
+            Merk = "Merk",
+            Type = "Type",
+            MotorType = MotorTypes.Elektrisch,
+            Onderhoudsomschrijving = "Onderhoudsomschrijving",
+            IsApkKeuring = true
         };
         
         // Act
@@ -69,7 +82,7 @@ public class AutoAdministratieAgentTests : IDisposable
             .RespondWithJson(responseObject);
         
         // Act
-        var response = await _agent.CreateOnderhoudsopdracht(new Onderhoudsopdracht());
+        var response = await _agent.CreateOnderhoudsopdracht(new Onderhoudsopdracht{MotorType = MotorTypes.Benzine});
         
         // Assert
         Assert.Equal(responseObject, response);
@@ -82,7 +95,7 @@ public class AutoAdministratieAgentTests : IDisposable
         _httpTest.SimulateTimeout();
         
         // Act
-        var response = await _agent.CreateOnderhoudsopdracht(new Onderhoudsopdracht());
+        var response = await _agent.CreateOnderhoudsopdracht(new Onderhoudsopdracht{MotorType = MotorTypes.Benzine});
         
         // Assert
         Assert.Equal("No Connection was able to be made to the Server", response.Message);
@@ -100,7 +113,7 @@ public class AutoAdministratieAgentTests : IDisposable
         }, 404);
         
         // Act
-        var response = await _agent.CreateOnderhoudsopdracht(new Onderhoudsopdracht());
+        var response = await _agent.CreateOnderhoudsopdracht(new Onderhoudsopdracht{MotorType = MotorTypes.Benzine});
         
         // Assert
         Assert.Equal("errorMessage", response.Message);
@@ -113,7 +126,14 @@ public class AutoAdministratieAgentTests : IDisposable
         // Arrange
         var autos = new List<Auto>
         {
-            new() {Id = Guid.NewGuid(), NaamEigenaar = "<NAME>", Kenteken = "123456789", Status = AutoStatus.InSysteem}
+            new()
+            {
+                Id = Guid.NewGuid(), 
+                NaamEigenaar = "<NAME>", 
+                Kenteken = "123456789", 
+                Status = AutoStatus.InSysteem,
+                Telefoonnummer = "0612345678"
+            }
         };
         
         _httpTest.RespondWithJson(autos);
@@ -144,7 +164,14 @@ public class AutoAdministratieAgentTests : IDisposable
         // Arrange
         _httpTest.RespondWithJson(new List<Auto>
             {
-                new() {Id = Guid.NewGuid(), NaamEigenaar = "<NAME>", Kenteken = "123456789", Status = AutoStatus.InSysteem}
+                new()
+                {
+                    Id = Guid.NewGuid(), 
+                    NaamEigenaar = "<NAME>", 
+                    Kenteken = "123456789", 
+                    Status = AutoStatus.InSysteem,
+                    Telefoonnummer = "0612345678"
+                }
             }, 500);
         
         // Act
@@ -152,5 +179,93 @@ public class AutoAdministratieAgentTests : IDisposable
         
         // Assert
         Assert.Empty(result);
+    }
+    
+    [Fact]
+    public async Task SetAutoBestuurderGebeld_ShouldCallCorrectEndpoint_AndReturnSuccess()
+    {
+        // Arrange
+        var autoId = Guid.NewGuid();
+        
+        // Act
+        var result = await _agent.SetAutoBestuurderGebeld(autoId);
+        
+        // Assert
+        _httpTest.ShouldHaveCalled($"https://test.com/api/{autoId}/BestuurderGebeld")
+            .WithVerb(HttpMethod.Post)
+            .Times(1);
+        Assert.True(result);
+    }
+    
+    [Fact]
+    public async Task SetAutoOpgehaald_ShouldCallCorrectEndpoint_AndReturnSuccess()
+    {
+        // Arrange
+        var autoId = Guid.NewGuid();
+        
+        // Act
+        var result = await _agent.SetAutoOpgehaald(autoId);
+        
+        // Assert
+        _httpTest.ShouldHaveCalled($"https://test.com/api/{autoId}/Opgehaald")
+            .WithVerb(HttpMethod.Post)
+            .Times(1);
+        Assert.True(result);
+    }
+    
+    [Fact]
+    public async Task SetAutoBestuurderGebeld_ShouldReturnFalse_WhenNoConnection()
+    {
+        // Arrange
+        _httpTest.SimulateTimeout();
+        var autoId = Guid.NewGuid();
+        
+        // Act
+        var result = await _agent.SetAutoBestuurderGebeld(autoId);
+        
+        // Assert
+        Assert.False(result);
+    }
+    
+    [Fact]
+    public async Task SetAutoOpgehaald_ShouldReturnFalse_WhenNoConnection()
+    {
+        // Arrange
+        _httpTest.SimulateTimeout();
+        var autoId = Guid.NewGuid();
+        
+        // Act
+        var result = await _agent.SetAutoOpgehaald(autoId);
+        
+        // Assert
+        Assert.False(result);
+    }
+    
+    [Fact]
+    public async Task SetAutoBestuurderGebeld_ShouldReturnFalse_WhenInvalidCode()
+    {
+        // Arrange
+        _httpTest.RespondWith("", 404);
+        var autoId = Guid.NewGuid();
+        
+        // Act
+        var result = await _agent.SetAutoBestuurderGebeld(autoId);
+        
+        // Assert
+        Assert.False(result);
+    }
+    
+    [Fact]
+    public async Task SetAutoOpgehaald_ShouldReturnFalse_WhenInvalidCode()
+    {
+        // Arrange
+        _httpTest.RespondWith("", 404);
+        var autoId = Guid.NewGuid();
+        
+        // Act
+        var result = await _agent.SetAutoOpgehaald(autoId);
+        
+        // Assert
+        Assert.False(result);
     }
 }

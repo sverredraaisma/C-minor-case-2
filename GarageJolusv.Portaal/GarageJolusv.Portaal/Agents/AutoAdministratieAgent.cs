@@ -18,7 +18,13 @@ public class AutoAdministratieAgent(
         {
             Kenteken = opdracht.Kenteken,
             NaamEigenaar = opdracht.NaamEigenaar,
-            Kilometerstand = (uint) opdracht.Kilometerstand
+            Telefoonnummer = opdracht.Telefoonnummer,
+            Kilometerstand = (uint) opdracht.Kilometerstand,
+            Merk = opdracht.Merk,
+            Type = opdracht.Type,
+            MotorType = opdracht.MotorType!.Value,
+            Onderhoudsomschrijving = opdracht.Onderhoudsomschrijving,
+            IsApkKeuring = opdracht.IsApkKeuring
         };
 
         try
@@ -61,6 +67,54 @@ public class AutoAdministratieAgent(
         {
             logger.LogError(e.Message);
             return [];
+        }
+    }
+
+    public async Task<bool> SetAutoBestuurderGebeld(Guid id)
+    {
+        try
+        {
+            await _baseUrl
+                .AppendPathSegment(id)
+                .AppendPathSegment("BestuurderGebeld")
+                .PostAsync();
+            return true;
+        }
+        catch (FlurlHttpException e)
+        {
+            if (e.StatusCode == null)
+            {
+                logger.LogError("No Connection was able to be made to {}", e.Call.Request.Url);
+            }
+            else
+            {
+                logger.LogError(e.Message);
+            }
+            return false;
+        }
+    }
+
+    public async Task<bool> SetAutoOpgehaald(Guid id)
+    {
+        try
+        {
+            await _baseUrl
+                .AppendPathSegment(id)
+                .AppendPathSegment("Opgehaald")
+                .PostAsync();
+            return true;
+        }
+        catch (FlurlHttpException e)
+        {
+            if (e.StatusCode == null)
+            {
+                logger.LogError("No Connection was able to be made to {}", e.Call.Request.Url);
+            }
+            else
+            {
+                logger.LogError(e.Message);
+            }
+            return false;
         }
     }
 }

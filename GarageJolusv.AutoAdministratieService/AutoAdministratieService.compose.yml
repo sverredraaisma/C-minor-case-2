@@ -24,10 +24,15 @@ services:
     environment:
       POSTGRES_PASSWORD: Geheim_101
       POSTGRES_DB: AutoAdministratie
+    volumes:
+      - auto-administratie-data:/var/lib/postgresql
     ports:
       -  5002:5432
     networks:
       - auto-administratie-net
+
+volumes:
+  auto-administratie-data:
 
 networks:
   auto-administratie-net:

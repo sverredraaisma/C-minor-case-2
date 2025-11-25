@@ -1,6 +1,7 @@
 using GarageJolusv.AutoAdministratieService.Models;
 using GarageJolusv.AutoAdministratieService.Publishers;
 using GarageJolusv.CommunicationModels.AutoAdministratieService.Events;
+using GarageJolusv.CommunicationModels.AutoAdministratieService.Models;
 using Moq;
 using Nijntje.EventRouting;
 
@@ -17,10 +18,16 @@ public class OnderhoudsopdrachtPublisherTests
             Id = Guid.Empty,
             Kenteken = "123456789",
             NaamEigenaar = "Luuk Schoon",
+            Telefoonnummer = "0612345678",
         };
         var opdracht = new Onderhoudsopdracht
         {
-            Kilometerstand = 123
+            Kilometerstand = 123,
+            IsApkKeuring = false,
+            Merk = "Honda",
+            MotorType = MotorTypes.Benzine,
+            Onderhoudsomschrijving = "Test opdracht.",
+            Type = "cb500x"
         };
         var publisherMock = new Mock<INijntjePublisher>();
 
@@ -50,10 +57,16 @@ public class OnderhoudsopdrachtPublisherTests
         {
             Kenteken = "123456789",
             NaamEigenaar = "Luuk Schoon",
+            Telefoonnummer = "0612345678"
         };
         var opdracht = new Onderhoudsopdracht
         {
-            Kilometerstand = 123
+            Kilometerstand = 123,
+            IsApkKeuring = false,
+            Merk = "Honda",
+            MotorType = MotorTypes.Benzine,
+            Onderhoudsomschrijving = "Test opdracht.",
+            Type = "cb500x"
         };
         var publisherMock = new Mock<INijntjePublisher>();
 

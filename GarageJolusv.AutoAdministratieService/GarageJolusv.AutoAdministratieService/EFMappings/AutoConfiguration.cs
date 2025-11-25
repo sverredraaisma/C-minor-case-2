@@ -1,3 +1,4 @@
+// Stryker disable all
 using GarageJolusv.AutoAdministratieService.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -11,5 +12,6 @@ public class AutoConfiguration : IEntityTypeConfiguration<Auto>
         builder.HasKey(a => a.Id);
         builder.Property(a => a.NaamEigenaar).IsRequired().HasMaxLength(200);
         builder.Property(a => a.Kenteken).IsRequired().HasMaxLength(20);
+        builder.Property(a => a.Telefoonnummer).IsRequired().HasMaxLength(20);
     }
 }

@@ -12,7 +12,8 @@ public class AutoTests
         {
             Id = Guid.NewGuid(),
             NaamEigenaar = "Test",
-            Kenteken = "123456"
+            Kenteken = "123456",
+            Telefoonnummer = "0612345678",
         };
 
         // Assert

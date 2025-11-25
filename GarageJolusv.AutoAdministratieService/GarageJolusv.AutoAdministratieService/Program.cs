@@ -1,3 +1,4 @@
+// Stryker disable all
 using GarageJolusv.AutoAdministratieService.EFMappings;
 using GarageJolusv.AutoAdministratieService.Publishers;
 using GarageJolusv.AutoAdministratieService.Repositories;
@@ -21,6 +22,7 @@ builder.Services.AddDbContext<AutoAdministratieContext>(b =>
 );
 
 builder.Services.AddScoped<IAutoRepository, AutoRepository>();
+builder.Services.AddScoped<IAutoPublisher, AutoPublisher>();
 builder.Services.AddScoped<IOnderhoudsopdrachtPublisher, OnderhoudsopdrachtPublisher>();
 builder.Services.AddScoped<IOnderhoudsopdrachtService, OnderhoudsopdrachtService>();
 

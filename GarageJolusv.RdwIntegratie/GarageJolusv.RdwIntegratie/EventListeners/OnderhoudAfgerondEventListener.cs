@@ -14,7 +14,7 @@ public class OnderhoudAfgerondEventListener(
     ILogger<OnderhoudAfgerondEventListener> logger): IOnderhoudAfgerondEventListener
 {
 
-    [Handler("GarageJolusv.OnderhoudService.OnderhoudOpdrachtAfgerond.Apk")]
+    [Handler("GarageJolusv.OnderhoudService.OnderhoudsopdrachtAfgerond.Apk")]
     public async Task ApkKeuringHandler(OnderhoudsopdrachtAfgerond eventArgs)
     {
         try

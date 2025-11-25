@@ -5,7 +5,9 @@ using GarageJolusv.AutoAdministratieService.Publishers;
 using GarageJolusv.AutoAdministratieService.Repositories;
 using GarageJolusv.AutoAdministratieService.Services;
 using GarageJolusv.CommunicationModels.AutoAdministratieService.Commands.Onderhoudsopdracht;
+using GarageJolusv.CommunicationModels.AutoAdministratieService.Models;
 using Moq;
+using AutoStatus = GarageJolusv.AutoAdministratieService.Models.AutoStatus;
 
 namespace GarageJolusv.AutoAdministratieService.Test.Controllers;
 
@@ -13,6 +15,7 @@ public class AutoControllerTests
 {
     private readonly Mock<IAutoRepository> _autoRepositoryMock = new();
     private readonly Mock<IOnderhoudsopdrachtService> _serviceMock = new();
+    private readonly Mock<IAutoPublisher> _autoPublisherMock = new();
     
     [Fact]
     public void GetAutosOpTerrein_ShouldReturnListOfAutosFromRepository()
@@ -20,7 +23,7 @@ public class AutoControllerTests
         // Arrange
         var listOfAutos = new List<Auto>();
         _autoRepositoryMock.Setup(ar => ar.GetAutosOpTerrein()).Returns(listOfAutos);
-        var sut = new AutoController(_autoRepositoryMock.Object, _serviceMock.Object);
+        var sut = new AutoController(_autoRepositoryMock.Object, _serviceMock.Object, _autoPublisherMock.Object);
         
         // Act
         var result = sut.GetAutosOpTerrein();
@@ -37,9 +40,15 @@ public class AutoControllerTests
         {
             Kilometerstand = 123,
             NaamEigenaar = "Luuk",
-            Kenteken = new StringBuilder().Append('a', 21).ToString()
+            Kenteken = new StringBuilder().Append('a', 21).ToString(),
+            Telefoonnummer = "0612345678",
+            IsApkKeuring = false,
+            Merk = "Honda",
+            MotorType = MotorTypes.Benzine,
+            Onderhoudsomschrijving = "Test opdracht.",
+            Type = "cb500x"
         };
-        var sut = new AutoController(_autoRepositoryMock.Object, _serviceMock.Object);
+        var sut = new AutoController(_autoRepositoryMock.Object, _serviceMock.Object, _autoPublisherMock.Object);
         sut.ModelState.AddModelError("Kenteken", "Kenteken is ongeldig.");
         
         // Act
@@ -58,9 +67,15 @@ public class AutoControllerTests
         {
             Kilometerstand = 123,
             NaamEigenaar = "Luuk",
-            Kenteken = "123456789"
+            Kenteken = "123456789",
+            Telefoonnummer = "0612345678",
+            IsApkKeuring = false,
+            Merk = "Honda",
+            MotorType = MotorTypes.Benzine,
+            Onderhoudsomschrijving = "Test opdracht.",
+            Type = "cb500x"
         };
-        var sut = new AutoController(_autoRepositoryMock.Object, _serviceMock.Object);
+        var sut = new AutoController(_autoRepositoryMock.Object, _serviceMock.Object, _autoPublisherMock.Object);
         _serviceMock.Setup(s => s.HandleNewOnderhoudsopdrachtRequest(command))
             .ReturnsAsync("Verzoek aangemaakt.");
         
@@ -71,5 +86,43 @@ public class AutoControllerTests
         Assert.Equal("Verzoek aangemaakt.", result.Message);
         Assert.True(result.Success);
         _serviceMock.Verify(s => s.HandleNewOnderhoudsopdrachtRequest(command), Times.Once);
+    }
+    
+    [Fact]
+    public async Task AutoBestuurderGebeld_ShouldUpdateAutoStatus_WhenCalled()
+    {
+        // Arrange
+        var autoId = Guid.NewGuid();
+        var sut = new AutoController(_autoRepositoryMock.Object, _serviceMock.Object, _autoPublisherMock.Object);
+        
+        // Act
+        await sut.AutoBestuurderGebeld(autoId);
+        
+        // Assert
+        _autoPublisherMock.Verify(m => m.PublishStatusChanged(
+            autoId,
+            AutoStatus.BestuurderGebeld,
+            It.IsAny<Guid>()
+        ));
+        _autoRepositoryMock.Verify(m => m.UpdateAutoStatus(autoId, AutoStatus.BestuurderGebeld));
+    }
+    
+    [Fact]
+    public async Task AutoOpgehaald_ShouldUpdateAutoStatus_WhenCalled()
+    {
+        // Arrange
+        var autoId = Guid.NewGuid();
+        var sut = new AutoController(_autoRepositoryMock.Object, _serviceMock.Object, _autoPublisherMock.Object);
+        
+        // Act
+        await sut.AutoOpgehaald(autoId);
+        
+        // Assert
+        _autoPublisherMock.Verify(m => m.PublishStatusChanged(
+            autoId,
+            AutoStatus.InSysteem,
+            It.IsAny<Guid>()
+        ));
+        _autoRepositoryMock.Verify(m => m.UpdateAutoStatus(autoId, AutoStatus.InSysteem));
     }
 }

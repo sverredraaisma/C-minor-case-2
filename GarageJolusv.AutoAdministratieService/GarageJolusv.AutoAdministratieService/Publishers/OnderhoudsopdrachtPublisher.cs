@@ -13,7 +13,13 @@ public class OnderhoudsopdrachtPublisher(INijntjePublisher publisher) : IOnderho
             AutoId = auto.Id,
             Kenteken = auto.Kenteken,
             NaamEigenaar = auto.NaamEigenaar,
-            Kilometerstand = opdracht.Kilometerstand
+            Telefoonnummer = auto.Telefoonnummer,
+            Kilometerstand = opdracht.Kilometerstand,
+            IsApkKeuring = opdracht.IsApkKeuring,
+            Merk = opdracht.Merk,
+            Onderhoudsomschrijving = opdracht.Onderhoudsomschrijving,
+            Type = opdracht.Type,
+            MotorType = opdracht.MotorType
         };
 
         await publisher.PublishAsync("GarageJolusv.AutoAdministratieService.OnderhoudsopdrachtSubmitted", eventBody);

@@ -3,6 +3,7 @@
     <File Path="GarageJolusv.RdwIntegratie.pipeline.yml" />
     <File Path="global.json" />
     <File Path="nuget.config" />
+    <File Path="RdwIntegratie.compose.yml" />
   </Folder>
   <Project Path="../GarageJolusv.CommunicationModels/GarageJolusv.CommunicationModels/GarageJolusv.CommunicationModels.csproj" />
   <Project Path="GarageJolusv.RdwIntegratie.Test/GarageJolusv.RdwIntegratie.Test.csproj" />

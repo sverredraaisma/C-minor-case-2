@@ -1,6 +1,7 @@
 using System.Text;
 using Bunit;
 using GarageJolusv.CommunicationModels.AutoAdministratieService.Commands.Onderhoudsopdracht;
+using GarageJolusv.CommunicationModels.AutoAdministratieService.Models;
 using GarageJolusv.Portaal.Agents;
 using GarageJolusv.Portaal.Components.Pages.Administratie;
 using GarageJolusv.Portaal.Models.Administratie;
@@ -33,17 +34,22 @@ public class OnderhoudsopdrachtFormulierTests : BunitContext
     }
     
     [Fact]
-    public void Submitting_ShouldShowKentekenRequiredError_WhenKentekenFieldIsEmpty()
+    public void Submitting_ShouldRequiredErrors_WhenRequiredFieldsAreEmpty()
     {
         // Arrange
         var render = Render<OnderhoudsopdrachtFormulier>();
         
         // Act
-        render.Find(".kenteken-input input").Change("");
         render.Find("button[type=\"submit\"]").Click();
         
         // Assert
         Assert.Contains("Het kenteken is verplicht.", render.Find(".kenteken-input").InnerHtml);
+        Assert.Contains("De naam van de eigenaar is verplicht.", render.Find(".eigenaar-input").InnerHtml);
+        Assert.Contains("Het telefoonnummer is verplicht.", render.Find(".telefoonnummer-input").InnerHtml);
+        Assert.Contains("Het merk is verplicht.", render.Find(".merk-input").InnerHtml);
+        Assert.Contains("Het type is verplicht.", render.Find(".type-input").InnerHtml);
+        Assert.Contains("Het motor type is verplicht.", render.Find(".motor-type-input").InnerHtml);
+        Assert.Contains("De onderhoudsomschrijving is verplicht.", render.Find(".onderhoudsomschrijving-input").InnerHtml);
     }
     
     [Fact]
@@ -61,20 +67,6 @@ public class OnderhoudsopdrachtFormulierTests : BunitContext
     }
     
     [Fact]
-    public void Submitting_ShouldShowEigenaarRequiredError_WhenEigenaarFieldIsEmpty()
-    {
-        // Arrange
-        var render = Render<OnderhoudsopdrachtFormulier>();
-        
-        // Act
-        render.Find(".eigenaar-input input").Change("");
-        render.Find("button[type=\"submit\"]").Click();
-        
-        // Assert
-        Assert.Contains("De naam van de eigenaar is verplicht.", render.Find(".eigenaar-input").InnerHtml);
-    }
-    
-    [Fact]
     public void Submitting_ShouldShowEigenaarMaxLengthError_WhenEigenaarFieldIsTooLong()
     {
         // Arrange
@@ -86,6 +78,20 @@ public class OnderhoudsopdrachtFormulierTests : BunitContext
         
         // Assert
         Assert.Contains("De naam van de eigenaar mag niet langer zijn dan 200 tekens.", render.Find(".eigenaar-input").InnerHtml);
+    }
+    
+    [Fact]
+    public void Submitting_ShouldShowTelefoonnummerError_WhenTelefoonnummerNotValid()
+    {
+        // Arrange
+        var render = Render<OnderhoudsopdrachtFormulier>();
+        
+        // Act
+        render.Find(".telefoonnummer-input input").Change("not valid");
+        render.Find("button[type=\"submit\"]").Click();
+        
+        // Assert
+        Assert.Contains("Het telefoonnummer is niet geldig.", render.Find(".telefoonnummer-input").InnerHtml);
     }
     
     [Fact]
@@ -103,6 +109,48 @@ public class OnderhoudsopdrachtFormulierTests : BunitContext
     }
     
     [Fact]
+    public void Submitting_ShouldShowMerkMaxLengthError_WhenMerkFieldIsTooLong()
+    {
+        // Arrange
+        var render = Render<OnderhoudsopdrachtFormulier>();
+        
+        // Act
+        render.Find(".merk-input input").Change(new StringBuilder().Append('a', 101).ToString());
+        render.Find("button[type=\"submit\"]").Click();
+        
+        // Assert
+        Assert.Contains("Het merk mag niet langer zijn dan 100 tekens.", render.Find(".merk-input").InnerHtml);
+    }
+    
+    [Fact]
+    public void Submitting_ShouldShowTypeMaxLengthError_WhenTypeFieldIsTooLong()
+    {
+        // Arrange
+        var render = Render<OnderhoudsopdrachtFormulier>();
+        
+        // Act
+        render.Find(".type-input input").Change(new StringBuilder().Append('a', 101).ToString());
+        render.Find("button[type=\"submit\"]").Click();
+        
+        // Assert
+        Assert.Contains("Het type mag niet langer zijn dan 100 tekens.", render.Find(".type-input").InnerHtml);
+    }
+    
+    [Fact]
+    public void Submitting_ShouldShowOnderhoudsomschrijvingMaxLengthError_WhenOnderhoudsomschrijvingFieldIsTooLong()
+    {
+        // Arrange
+        var render = Render<OnderhoudsopdrachtFormulier>();
+        
+        // Act
+        render.Find(".onderhoudsomschrijving-input input").Change(new StringBuilder().Append('a', 1001).ToString());
+        render.Find("button[type=\"submit\"]").Click();
+        
+        // Assert
+        Assert.Contains("De onderhoudsomschrijving mag niet langer zijn dan 1000 tekens.", render.Find(".onderhoudsomschrijving-input").InnerHtml);
+    }
+    
+    [Fact]
     public void Submitting_ShouldSubmit_WhenFormIsValid()
     {
         // Arrange
@@ -117,7 +165,13 @@ public class OnderhoudsopdrachtFormulierTests : BunitContext
         // Act
         render.Find(".kenteken-input input").Change("123456789");
         render.Find(".eigenaar-input input").Change("<NAME>");
+        render.Find(".telefoonnummer-input input").Change("0612345678");
         render.Find(".kilometerstand-input input").Change(123456);
+        render.Find(".merk-input input").Change("<MERK>");
+        render.Find(".type-input input").Change("<TYPE>");
+        render.Find(".motor-type-input select").Change(MotorTypes.Hybride);
+        render.Find(".onderhoudsomschrijving-input input").Change("<ONDERHOUDSOMSCHRIJVING>");
+        render.Find(".is-apk-keuring-input input").Change(true);
         
         render.Find("button[type=\"submit\"]").Click();
         
@@ -126,7 +180,14 @@ public class OnderhoudsopdrachtFormulierTests : BunitContext
             .Verify(m => m.CreateOnderhoudsopdracht(
                 It.Is<Onderhoudsopdracht>(opdracht =>
                     opdracht.Kenteken == "123456789" &&
-                    opdracht.NaamEigenaar == "<NAME>"
+                    opdracht.NaamEigenaar == "<NAME>" &&
+                    opdracht.Kilometerstand == 123456 &&
+                    opdracht.Telefoonnummer == "0612345678" &&
+                    opdracht.Merk == "<MERK>" &&
+                    opdracht.Type == "<TYPE>" &&
+                    opdracht.MotorType == MotorTypes.Hybride &&
+                    opdracht.Onderhoudsomschrijving == "<ONDERHOUDSOMSCHRIJVING>" &&
+                    opdracht.IsApkKeuring == true
                 )), Times.Once);
     }
     
@@ -145,7 +206,13 @@ public class OnderhoudsopdrachtFormulierTests : BunitContext
         // Act
         render.Find(".kenteken-input input").Change("123456789");
         render.Find(".eigenaar-input input").Change("<NAME>");
+        render.Find(".telefoonnummer-input input").Change("0612345678");
         render.Find(".kilometerstand-input input").Change(123456);
+        render.Find(".merk-input input").Change("<MERK>");
+        render.Find(".type-input input").Change("<TYPE>");
+        render.Find(".motor-type-input select").Change(MotorTypes.Hybride);
+        render.Find(".onderhoudsomschrijving-input input").Change("<ONDERHOUDSOMSCHRIJVING>");
+        render.Find(".is-apk-keuring-input input").Change(true);
         
         render.Find("button[type=\"submit\"]").Click();
         

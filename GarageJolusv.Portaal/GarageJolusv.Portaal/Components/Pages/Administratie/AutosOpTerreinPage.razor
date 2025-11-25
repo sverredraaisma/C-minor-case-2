@@ -1,6 +1,12 @@
 @page "/Administratie/AutosOpTerrein"
+@using GarageJolusv.Portaal.Models.Administratie
 @rendermode InteractiveServer
 <h3 class="display-4 mb-4">Autos Op Terrein</h3>
+
+@if (ResultMessage != null)
+{
+    <p class="alert alert-danger mt-3 result-message">@ResultMessage</p>
+}
 
 <div class="container-fluid mt-3">
     <table class="table table-hover">
@@ -8,7 +14,9 @@
             <tr>
                 <th>Kenteken</th>
                 <th>Eigenaar</th>
+                <th>Telefoonnummer</th>
                 <th>Status</th>
+                <th>Acties</th>
             </tr>
         </thead>
         <tbody>
@@ -17,7 +25,18 @@
             <tr>
                 <td class="auto-kenteken">@auto.Kenteken</td>
                 <td class="auto-eigenaar">@auto.NaamEigenaar</td>
+                <td class="auto-telefoonnummer">@auto.Telefoonnummer</td>
                 <td class="auto-status">@auto.Status</td>
+                <td class="auto-action-buttons">
+                    @if (auto.Status == AutoStatus.Afgemeld)
+                    {
+                        <button class="auto-bestuurder-gebeld btn btn-primary" @onclick="async () => await SetAutoBestuurderGebeld(auto)">Bestuurder is gebeld</button>
+                    }
+                    @if (auto.Status == AutoStatus.BestuurderGebeld)
+                    {
+                        <button class="auto-opgehaald btn btn-primary" @onclick="async () => await SetAutoOpgehaald(auto)">Auto is opgehaald</button>
+                    }
+                </td>
             </tr>
         }
         </tbody>

@@ -1,3 +1,4 @@
+// Stryker disable all
 using GarageJolusv.AutoAdministratieService.Models;
 using Microsoft.EntityFrameworkCore;
 

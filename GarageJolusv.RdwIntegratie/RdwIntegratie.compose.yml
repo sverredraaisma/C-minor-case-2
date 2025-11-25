@@ -1,0 +1,49 @@
+services:
+  rdw-db:
+    image: postgres:latest
+    container_name: garagejolusv-rdw-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: RdwRegistratieDb
+    ports:
+      - "54322:5432"
+    volumes:
+      - rdw-data:/var/lib/postgresql
+    networks:
+      - rdw-net
+
+  rdw-integratie:
+    build:
+      context: ./GarageJolusv.RdwIntegratie
+      dockerfile: Dockerfile
+    container_name: garagejolusv-rdw-service
+    environment:
+      RdwRegistratieDb: "Server=rdw-db;Database=RdwRegistratieDb;User Id=postgres;Password=postgres;"
+      Nijntje_HostName: "garagejolusv-rabbitmq"
+      Nijntje_ExchangeName: "GarageJolusv"
+      Nijntje_QueueName: "RdwIntegratie"
+      Nijntje_UserName: "guest"
+      Nijntje_Password: "guest"
+      
+      Keuringsinstantie:Kvk: "30135370"
+      Keuringsinstantie:GarageNaam: "Garage Voorbeeld B.V"
+      Keuringsinstantie:GaragePlaats:  "Wijk bij Voorbeeld"
+      
+      VerzoekenPath: "./registratie-verzoeken"
+      ReactiesPath: "./registratie-reacties"
+      ASPNETCORE_ENVIRONMENT: "Development"
+    ports:
+      - "5103:8080"
+    depends_on:
+      - rdw-db
+    networks:
+      - rdw-net
+      - rabbitmq
+
+volumes:
+  rdw-data:
+    
+networks:
+  rdw-net:
+  rabbitmq:

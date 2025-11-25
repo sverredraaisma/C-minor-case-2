@@ -2,6 +2,7 @@ include:
 - GarageJolusv.OnderhoudService/OnderhoudService.compose.yml
 - GarageJolusv.AutoAdministratieService/AutoAdministratieService.compose.yml
 - GarageJolusv.Portaal/Portaal.compose.yml
+- GarageJolusv.RdwIntegratie/RdwIntegratie.compose.yml
 
 services:
   rabbitmq:

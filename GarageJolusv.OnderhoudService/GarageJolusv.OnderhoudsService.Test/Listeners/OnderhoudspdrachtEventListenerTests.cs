@@ -1,4 +1,5 @@
 using GarageJolusv.CommunicationModels.AutoAdministratieService.Events;
+using GarageJolusv.CommunicationModels.AutoAdministratieService.Models;
 using GarageJolusv.OnderhoudService.Listeners;
 using GarageJolusv.OnderhoudService.Models;
 using GarageJolusv.OnderhoudService.Services;
@@ -23,7 +24,13 @@ public class OnderhoudspdrachtEventListenerTests
             AutoId = autoId,
             Kenteken = "AB-123-CD",
             NaamEigenaar = "Jan Jansen",
-            Kilometerstand = 125000
+            Kilometerstand = 125000,
+            Telefoonnummer = "0612345678",
+            IsApkKeuring = false,
+            Merk = "Merk",
+            Type = "type",
+            MotorType = MotorTypes.Benzine,
+            Onderhoudsomschrijving = "Onderhoudsomschrijving"
         };
 
         // Act
@@ -51,7 +58,13 @@ public class OnderhoudspdrachtEventListenerTests
             AutoId = Guid.NewGuid(),
             Kenteken = "AB-123-CD",
             NaamEigenaar = "Jan Jansen",
-            Kilometerstand = 125000
+            Kilometerstand = 125000,
+            Telefoonnummer = "0612345678",
+            IsApkKeuring = false,
+            Merk = "Merk",
+            Type = "type",
+            MotorType = MotorTypes.Benzine,
+            Onderhoudsomschrijving = "Onderhoudsomschrijving"
         };
         // Act
         listener.OnderhoudOpdrachtSubmitted(eventData);

@@ -6,5 +6,7 @@ public interface IOnderhoudsopdrachtRepository
 {
     void Create(Onderhoudsopdracht onderhoudsopdracht);
     IEnumerable<Onderhoudsopdracht> GetAll();
-    Onderhoudsopdracht GetByAutoId(Guid autoId);
+    Onderhoudsopdracht? GetByAutoId(Guid autoId);
+    Task UpdateStatusAsync(Guid autoId, OnderhoudsopdrachtStatus nieuweStatus);
+    Task UpdateAsync(Onderhoudsopdracht onderhoudsopdracht);
 }

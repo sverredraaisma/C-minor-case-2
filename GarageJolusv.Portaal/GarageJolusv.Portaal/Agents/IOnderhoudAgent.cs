@@ -1,3 +1,5 @@
+using GarageJolusv.CommunicationModels.OnderhoudService.Commands;
+using GarageJolusv.CommunicationModels.OnderhoudService.Models;
 using GarageJolusv.Portaal.Models.Onderhoud;
 
 namespace GarageJolusv.Portaal.Agents;
@@ -5,5 +7,6 @@ namespace GarageJolusv.Portaal.Agents;
 public interface IOnderhoudAgent
 {
     Task<IEnumerable<Onderhoudsopdracht>> GetAllOnderhoudsopdrachtenAsync();
-    Task<bool> AfrondenOnderhoudsopdrachtAsync(Guid opdrachtId);
+    Task<Response> AfrondenOnderhoudsopdrachtAsync(Guid opdrachtId);
+    Task<Response> StartenOnderhoudsopdrachtAsync(Guid opdrachtId, uint kilometerstand);
 }

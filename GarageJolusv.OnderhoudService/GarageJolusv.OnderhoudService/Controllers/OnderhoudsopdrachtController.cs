@@ -1,4 +1,6 @@
-﻿using GarageJolusv.OnderhoudService.Models;
+﻿using GarageJolusv.CommunicationModels.OnderhoudService.Commands;
+using GarageJolusv.CommunicationModels.OnderhoudService.Models;
+using GarageJolusv.OnderhoudService.Models;
 using GarageJolusv.OnderhoudService.Services;
 using Microsoft.AspNetCore.Mvc;
 
@@ -24,10 +26,17 @@ public class OnderhoudsopdrachtController : ControllerBase
         return _onderhoudsopdrachtService.GetAllOnderhoudsopdrachten();
     }
 
-    [HttpPost("afronden/{autoId}")]
-    public async Task OnderhoudsOpdrachtAfronden([FromRoute] Guid autoId)
+    [HttpPost("Afronden/{autoId}")]
+    public async Task<Response> OnderhoudsOpdrachtAfronden([FromRoute] Guid autoId)
     {
         _logger.LogInformation("Received request to afronden onderhoudsopdracht for AutoId: {AutoId}", autoId);
-        await _onderhoudsopdrachtService.OnderhoudsOpdrachtAfronden(autoId);
+        return await _onderhoudsopdrachtService.OnderhoudsOpdrachtAfronden(autoId);
+    }
+
+    [HttpPost("Starten/{autoId}")]
+    public async Task<Response> CreateOnderhoudsopdracht([FromRoute] Guid autoId, [FromBody] OnderhoudsopdrachtStarten onderhoudsopdracht)
+    {
+        _logger.LogInformation("Received request to starten onderhoudsopdracht for AutoId: {AutoId}", autoId);
+        return await _onderhoudsopdrachtService.OnderhoudsOpdrachtStarten(autoId, onderhoudsopdracht);
     }
 }

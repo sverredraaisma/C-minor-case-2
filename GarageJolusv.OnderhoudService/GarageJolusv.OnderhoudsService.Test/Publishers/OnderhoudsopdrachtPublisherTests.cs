@@ -10,7 +10,7 @@ namespace GarageJolusv.OnderhoudsService.Test.Publishers;
 public class OnderhoudsopdrachtPublisherTests
 {
     [Fact]
-    public async Task PublishOnderhoudsopdrachtAfgerond_ShouldPublishEventWithCorrectBody()
+    public async Task PublishOnderhoudsopdrachtAfgerond_ShouldPublishEventWithCorrectBodyAndTopic()
     {
         // Arrange
         var onderhoudsopdracht = new Onderhoudsopdracht
@@ -31,7 +31,7 @@ public class OnderhoudsopdrachtPublisherTests
         // Assert
         publisherMock.Verify(
             m => m.PublishAsync(
-                It.IsAny<string>(),
+                "GarageJolusv.OnderhoudService.OnderhoudsopdrachtAfgerond.Apk",
                 It.Is<OnderhoudsopdrachtAfgerond>(oa =>
                     oa.AutoId == Guid.Empty &&
                     oa.Kenteken == "AA-BB-11" &&
@@ -39,32 +39,6 @@ public class OnderhoudsopdrachtPublisherTests
                     oa.Kilometerstand == 75000 &&
                     oa.Keuringsdatum != default
                 )
-            ), Times.Once);
-    }
-
-    [Fact]
-    public async Task PublishOnderhoudsopdrachtAfgerond_ShouldPublishEventWithCorrectTopic()
-    {
-        // Arrange
-        var onderhoudsopdracht = new Onderhoudsopdracht
-        {
-            AutoId = Guid.NewGuid(),
-            Kenteken = "CC-DD-22",
-            NaamEigenaar = "Jane Smith",
-            Kilometerstand = 50000
-        };
-        var publisherMock = new Mock<INijntjePublisher>();
-
-        var sut = new OnderhoudsopdrachtPublisher(publisherMock.Object);
-
-        // Act
-        await sut.PublishOnderhoudsopdrachtAfgerond(onderhoudsopdracht);
-
-        // Assert
-        publisherMock.Verify(
-            m => m.PublishAsync(
-                "GarageJolusv.OnderhoudService.OnderhoudsopdrachtAfgerond.Apk",
-                It.IsAny<OnderhoudsopdrachtAfgerond>()
             ), Times.Once);
     }
 
@@ -95,6 +69,25 @@ public class OnderhoudsopdrachtPublisherTests
                 It.Is<OnderhoudsopdrachtAfgerond>(oa =>
                     oa.Keuringsdatum >= beforePublish &&
                     oa.Keuringsdatum <= afterPublish
+                )
+            ), Times.Once);
+    } 
+
+    [Fact]
+    public async Task PublishOnderhoudsopdrachtGestart_ShouldPublishEventWithCorrectBodyAndTopic()
+    {
+        // Arrange
+        var autoId = Guid.NewGuid();
+        var publisherMock = new Mock<INijntjePublisher>();
+        var sut = new OnderhoudsopdrachtPublisher(publisherMock.Object);
+        // Act
+        await sut.PublishOnderhoudsopdrachtGestart(autoId);
+        // Assert
+        publisherMock.Verify(
+            m => m.PublishAsync(
+                "GarageJolusv.OnderhoudService.OnderhoudsopdrachtGestart",
+                It.Is<OnderhoudsopdrachtGestart>(og =>
+                    og.autoId == autoId
                 )
             ), Times.Once);
     }

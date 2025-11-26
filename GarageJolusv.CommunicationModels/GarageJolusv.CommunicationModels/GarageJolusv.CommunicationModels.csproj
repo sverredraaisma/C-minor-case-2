@@ -7,7 +7,6 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <Folder Include="OnderhoudService\Commands\" />
       <Folder Include="Portaal\Commands\" />
       <Folder Include="Portaal\Events\" />
       <Folder Include="RdwIntegratie\Commands\" />

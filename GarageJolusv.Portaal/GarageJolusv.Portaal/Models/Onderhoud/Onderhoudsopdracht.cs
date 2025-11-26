@@ -6,4 +6,6 @@ public class Onderhoudsopdracht
     public string Kenteken { get; set; }
     public string NaamEigenaar { get; set; }
     public uint Kilometerstand { get; set; }
+    public string Status { get; set; }
+    public uint MonteurKilometerstand { get; set; }
 }

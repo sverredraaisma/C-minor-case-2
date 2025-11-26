@@ -1,15 +1,20 @@
+// Stryker disable all
 using GarageJolusv.OnderhoudService.Publishers;
 using GarageJolusv.OnderhoudService.Repositories;
 using GarageJolusv.OnderhoudService.Services;
 using Microsoft.EntityFrameworkCore;
 using Nijntje.Config;
+using System.Text.Json.Serialization;
 using Polly;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
-builder.Services.AddControllers();
+builder.Services.AddControllers().AddJsonOptions(x =>
+{
+    x.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
+});
 
 builder.Services.AddOpenApi();
 builder.Services.AddSwaggerGen();

@@ -1,4 +1,7 @@
-﻿using GarageJolusv.OnderhoudService.Models;
+﻿using GarageJolusv.CommunicationModels.OnderhoudService.Commands;
+using GarageJolusv.CommunicationModels.OnderhoudService.Models;
+using GarageJolusv.OnderhoudService;
+using GarageJolusv.OnderhoudService.Models;
 using GarageJolusv.OnderhoudService.Publishers;
 using GarageJolusv.OnderhoudService.Repositories;
 using GarageJolusv.OnderhoudService.Services;
@@ -108,7 +111,7 @@ public class OnderhoudsopdrachtServiceTests
     }
 
     [Fact]
-    public void OnderhoudsopdrachtService_OnderhoudsopdrachtAfgerond_ShouldPublishEvent()
+    public void OnderhoudsopdrachtService_OnderhoudsopdrachtAfgerond_ShouldUpdateStatusAndPublishEvent()
     {
         // Arrange
         var mockRepository = new Mock<IOnderhoudsopdrachtRepository>();
@@ -124,10 +127,16 @@ public class OnderhoudsopdrachtServiceTests
         mockRepository.Setup(r => r.GetByAutoId(onderhoudsopdracht.AutoId)).Returns(onderhoudsopdracht);
 
         // Act
-        service.OnderhoudsOpdrachtAfronden(onderhoudsopdracht.AutoId).GetAwaiter().GetResult();
+        var result = service.OnderhoudsOpdrachtAfronden(onderhoudsopdracht.AutoId).GetAwaiter().GetResult();
 
         // Assert
         mockPublisher.Verify(p => p.PublishOnderhoudsopdrachtAfgerond(onderhoudsopdracht), Times.Once);
+        mockRepository.Verify(r => r.UpdateStatusAsync(onderhoudsopdracht.AutoId, OnderhoudsopdrachtStatus.Afgerond), Times.Once);
+
+        Assert.NotNull(result);
+        Assert.IsType<Response>(result);
+        Assert.True(result.Success);
+        Assert.Equal("Onderhoudsopdracht succesvol afgerond", result.Message);
     }
 
     [Fact]
@@ -139,13 +148,14 @@ public class OnderhoudsopdrachtServiceTests
         var service = new OnderhoudsopdrachtService(mockRepository.Object, mockPublisher.Object, NullLogger<OnderhoudsopdrachtService>.Instance);
         var nonExistentAutoId = Guid.NewGuid();
         mockRepository.Setup(r => r.GetByAutoId(nonExistentAutoId)).Returns((Onderhoudsopdracht?)null);
+
         // Act & Assert
         var exception = await Assert.ThrowsAsync<KeyNotFoundException>(async () =>
         {
             await service.OnderhoudsOpdrachtAfronden(nonExistentAutoId);
         });
 
-        Assert.Equal($"Geen onderhoudsopdracht gevonden voor AutoId: {nonExistentAutoId}", exception.Message);
+        Assert.Equal($"Onderhoudsopdracht with AutoId {nonExistentAutoId} not found.", exception.Message);
     }
 
     [Fact]
@@ -175,5 +185,76 @@ public class OnderhoudsopdrachtServiceTests
                 null,
                 It.IsAny<Func<It.IsAnyType, Exception?, string>>()),
             Times.Once);
+    }
+
+    [Fact]
+    public async Task OnderhoudsopdrachtService_OnderhoudsOpdrachtStarten_ShouldUpdateStatusAndPublishEvent()
+    {
+        // Arrange
+        var mockRepository = new Mock<IOnderhoudsopdrachtRepository>();
+        var mockPublisher = new Mock<IOnderhoudsopdrachtPublisher>();
+        var service = new OnderhoudsopdrachtService(mockRepository.Object, mockPublisher.Object, NullLogger<OnderhoudsopdrachtService>.Instance);
+        var onderhoudsopdracht = new Onderhoudsopdracht
+        {
+            AutoId = Guid.NewGuid(),
+            Kenteken = "AB-123-CD",
+            NaamEigenaar = "Jan Jansen",
+            Kilometerstand = 50000
+        };
+
+        mockRepository.Setup(r => r.GetByAutoId(onderhoudsopdracht.AutoId)).Returns(onderhoudsopdracht);
+        var opdrachtStarten = new OnderhoudsopdrachtStarten
+        {
+            MonteurKilometerstand = 50500
+        };
+
+        // Act
+        var result = await service.OnderhoudsOpdrachtStarten(onderhoudsopdracht.AutoId, opdrachtStarten);
+
+        // Assert
+        mockPublisher.Verify(p => p.PublishOnderhoudsopdrachtGestart(onderhoudsopdracht.AutoId), Times.Once);
+        mockRepository.Verify(r => r.UpdateAsync(It.Is<Onderhoudsopdracht>(o => o.MonteurKilometerstand == 50500 && o.Status == OnderhoudsopdrachtStatus.InUitvoering)), Times.Once);
+
+        Assert.NotNull(result);
+        Assert.IsType<Response>(result);
+        Assert.True(result.Success);
+        Assert.Equal("Onderhoudsopdracht gestart voor: " + onderhoudsopdracht.Kenteken, result.Message);
+    }
+
+    [Fact]
+    public async Task OnderhoudsopdrachtService_OnderhoudsOpdrachtStarten_NullArgument_ShouldThrow()
+    {
+        // Arrange
+        var mockRepository = new Mock<IOnderhoudsopdrachtRepository>();
+        var mockPublisher = new Mock<IOnderhoudsopdrachtPublisher>();
+        var service = new OnderhoudsopdrachtService(mockRepository.Object, mockPublisher.Object, NullLogger<OnderhoudsopdrachtService>.Instance);
+        var autoId = Guid.NewGuid();
+
+        // Act & Assert
+        await Assert.ThrowsAsync<ArgumentNullException>(async () =>
+        {
+            await service.OnderhoudsOpdrachtStarten(autoId, null!);
+        });
+    }
+
+    [Fact]
+    public async Task OnderhoudsopdrachtService_OnderhoudsOpdrachtStarten_NonExistentAutoId_ShouldThrow()
+    {
+        // Arrange
+        var mockRepository = new Mock<IOnderhoudsopdrachtRepository>();
+        var mockPublisher = new Mock<IOnderhoudsopdrachtPublisher>();
+        var service = new OnderhoudsopdrachtService(mockRepository.Object, mockPublisher.Object, NullLogger<OnderhoudsopdrachtService>.Instance);
+        var nonExistentAutoId = Guid.NewGuid();
+        mockRepository.Setup(r => r.GetByAutoId(nonExistentAutoId)).Returns((Onderhoudsopdracht?)null);
+        var opdrachtStarten = new OnderhoudsopdrachtStarten
+        {
+            MonteurKilometerstand = 60000
+        };
+        // Act & Assert
+        var exception = await Assert.ThrowsAsync<KeyNotFoundException>(async () =>
+        {
+            await service.OnderhoudsOpdrachtStarten(nonExistentAutoId, opdrachtStarten);
+        });
+        Assert.Equal($"Onderhoudsopdracht with AutoId {nonExistentAutoId} not found.", exception.Message);
     }
 }

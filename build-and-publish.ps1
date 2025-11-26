@@ -23,9 +23,9 @@ $services = @(
         OutputPath = "GarageJolusv.Portaal\GarageJolusv.Portaal\bin\publish"
     },
     @{
-        Name = "RdwService"
-        ProjectPath = "GarageJolusv.RdwService\GarageJolusv.RdwService\GarageJolusv.RdwService.csproj"
-        OutputPath = "GarageJolusv.RdwService\GarageJolusv.RdwService\bin\publish"
+        Name = "RdwIntegratie"
+        ProjectPath = "GarageJolusv.RdwIntegratie\GarageJolusv.RdwIntegratie\GarageJolusv.RdwIntegratie.csproj"
+        OutputPath = "GarageJolusv.RdwIntegratie\GarageJolusv.RdwIntegratie\bin\publish"
     }
 )
 

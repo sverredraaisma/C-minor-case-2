@@ -26,4 +26,14 @@ public class OnderhoudsopdrachtPublisher : IOnderhoudsopdrachtPublisher
 
         await _publisher.PublishAsync("GarageJolusv.OnderhoudService.OnderhoudsopdrachtAfgerond.Apk", onderhoudsopdrachtAfgerond);
     }
+
+    public async Task PublishOnderhoudsopdrachtGestart(Guid autoId)
+    {
+        var onderhoudsopdrachtGestart = new OnderhoudsopdrachtGestart(Guid.NewGuid())
+        {
+            autoId = autoId
+        };
+
+        await _publisher.PublishAsync("GarageJolusv.OnderhoudService.OnderhoudsopdrachtGestart", onderhoudsopdrachtGestart);
+    }
 }

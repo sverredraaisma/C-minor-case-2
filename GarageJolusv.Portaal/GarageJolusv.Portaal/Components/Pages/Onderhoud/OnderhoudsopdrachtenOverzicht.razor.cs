@@ -1,3 +1,4 @@
+using GarageJolusv.CommunicationModels.OnderhoudService.Models;
 using GarageJolusv.Portaal.Agents;
 using GarageJolusv.Portaal.Models.Onderhoud;
 using Microsoft.AspNetCore.Components;
@@ -9,7 +10,12 @@ public partial class OnderhoudsopdrachtenOverzicht(IOnderhoudAgent onderhoudAgen
     private readonly IOnderhoudAgent _onderhoudAgent = onderhoudAgent;
 
     public IEnumerable<Onderhoudsopdracht> onderhoudsopdrachten { get; set; }
-    public bool? ResultSuccess { get; set; } = null;
+    public Response response { get; set; }
+
+
+    private bool showKilometerstandInvoer = false;
+    private Guid selectedAutoId;
+    private StartenOnderhoudsopdrachtModel onderhoudsopdrachtStartModel = new();
 
     protected override async Task OnInitializedAsync()
     {
@@ -18,9 +24,34 @@ public partial class OnderhoudsopdrachtenOverzicht(IOnderhoudAgent onderhoudAgen
 
     private async Task AfrondenOnderhoudsopdracht(Guid autoId)
     {
-        ResultSuccess = await _onderhoudAgent.AfrondenOnderhoudsopdrachtAsync(autoId);
+        response = await _onderhoudAgent.AfrondenOnderhoudsopdrachtAsync(autoId);
+
+        onderhoudsopdrachten = await _onderhoudAgent.GetAllOnderhoudsopdrachtenAsync();
+        StateHasChanged();
+    }
+
+    protected async Task StartenOnderhoudsopdracht()
+    {
+        response = await _onderhoudAgent.StartenOnderhoudsopdrachtAsync(
+            selectedAutoId,
+            Convert.ToUInt32(onderhoudsopdrachtStartModel.Kilometerstand));
         onderhoudsopdrachten = await _onderhoudAgent.GetAllOnderhoudsopdrachtenAsync();
 
+        await HideKilometerstandInvoer();
         StateHasChanged();
+    }
+
+    private async Task ShowKilometerstandInvoer(Guid autoId)
+    {
+        selectedAutoId = autoId;
+        showKilometerstandInvoer = true;
+        await InvokeAsync(StateHasChanged);
+    }
+
+    private async Task HideKilometerstandInvoer()
+    {
+        selectedAutoId = Guid.Empty;
+        showKilometerstandInvoer = false;
+        await InvokeAsync(StateHasChanged);
     }
 }

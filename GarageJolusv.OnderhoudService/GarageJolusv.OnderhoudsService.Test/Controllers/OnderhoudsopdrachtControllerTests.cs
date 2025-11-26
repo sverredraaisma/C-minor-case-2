@@ -1,6 +1,10 @@
+using Castle.Core.Logging;
+using GarageJolusv.CommunicationModels.OnderhoudService.Commands;
+using GarageJolusv.CommunicationModels.OnderhoudService.Models;
 using GarageJolusv.OnderhoudService.Controllers;
 using GarageJolusv.OnderhoudService.Models;
 using GarageJolusv.OnderhoudService.Services;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 using Moq;
 
@@ -45,7 +49,7 @@ public class OnderhoudsopdrachtControllerTests
         // Arrange
         _serviceMock
             .Setup(s => s.GetAllOnderhoudsopdrachten())
-            .Returns(new List<Onderhoudsopdracht>());
+            .Returns([]);
 
         // Act
         _controller.GetAllOnderhoudsopdrachten();
@@ -68,7 +72,7 @@ public class OnderhoudsopdrachtControllerTests
         var autoId = Guid.NewGuid();
         _serviceMock
             .Setup(s => s.OnderhoudsOpdrachtAfronden(autoId))
-            .Returns(Task.CompletedTask);
+            .Returns(Task.FromResult<Response>(null));
 
         // Act
         await _controller.OnderhoudsOpdrachtAfronden(autoId);
@@ -84,7 +88,7 @@ public class OnderhoudsopdrachtControllerTests
         var autoId = Guid.NewGuid();
         _serviceMock
             .Setup(s => s.OnderhoudsOpdrachtAfronden(autoId))
-            .Returns(Task.CompletedTask);
+            .Returns(Task.FromResult<Response>(null));
 
         // Act
         await _controller.OnderhoudsOpdrachtAfronden(autoId);
@@ -95,6 +99,53 @@ public class OnderhoudsopdrachtControllerTests
                 It.Is<LogLevel>(l => l == LogLevel.Information),
                 It.IsAny<EventId>(),
                 It.Is<It.IsAnyType>((v, t) => v.ToString()!.Contains("Received request to afronden onderhoudsopdracht") 
+                                               && v.ToString()!.Contains(autoId.ToString())),
+                It.IsAny<Exception>(),
+                It.Is<Func<It.IsAnyType, Exception?, string>>((v, t) => true)),
+            Times.Once);
+    }
+
+    [Fact]
+    public async Task CreateOnderhoudsopdracht_ShouldCallServiceWithCorrectParameters()
+    {
+        // Arrange
+        var autoId = Guid.NewGuid();
+        var onderhoudsopdrachtStarten = new OnderhoudsopdrachtStarten
+        {
+            MonteurKilometerstand = 50000
+        };
+
+        _serviceMock
+            .Setup(s => s.OnderhoudsOpdrachtStarten(autoId, onderhoudsopdrachtStarten))
+            .Returns(Task.FromResult<Response>(null));
+
+        // Act
+        await _controller.CreateOnderhoudsopdracht(autoId, onderhoudsopdrachtStarten);
+
+        // Assert
+        _serviceMock.Verify(s => s.OnderhoudsOpdrachtStarten(autoId, onderhoudsopdrachtStarten), Times.Once);
+    }
+
+    [Fact]
+    public async Task CreateOnderhoudsopdracht_ShouldLogInformationWithAutoId()
+    {
+        // Arrange
+        var autoId = Guid.NewGuid();
+        var onderhoudsopdrachtStarten = new OnderhoudsopdrachtStarten
+        {
+            MonteurKilometerstand = 50000
+        };
+        _serviceMock
+            .Setup(s => s.OnderhoudsOpdrachtStarten(autoId, onderhoudsopdrachtStarten))
+            .Returns(Task.FromResult<Response>(null));
+        // Act
+        await _controller.CreateOnderhoudsopdracht(autoId, onderhoudsopdrachtStarten);
+        // Assert
+        _loggerMock.Verify(
+            x => x.Log(
+                It.Is<LogLevel>(l => l == LogLevel.Information),
+                It.IsAny<EventId>(),
+                It.Is<It.IsAnyType>((v, t) => v.ToString()!.Contains("Received request to starten onderhoudsopdracht") 
                                                && v.ToString()!.Contains(autoId.ToString())),
                 It.IsAny<Exception>(),
                 It.Is<Func<It.IsAnyType, Exception?, string>>((v, t) => true)),

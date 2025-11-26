@@ -1,4 +1,6 @@
-﻿using GarageJolusv.OnderhoudService.Models;
+﻿using GarageJolusv.CommunicationModels.OnderhoudService.Commands;
+using GarageJolusv.CommunicationModels.OnderhoudService.Models;
+using GarageJolusv.OnderhoudService.Models;
 using GarageJolusv.OnderhoudService.Publishers;
 using GarageJolusv.OnderhoudService.Repositories;
 
@@ -30,17 +32,40 @@ public class OnderhoudsopdrachtService : IOnderhoudsopdrachtService
         return _repository.GetAll();
     }
 
-    public async Task OnderhoudsOpdrachtAfronden(Guid autoId)
+    public async Task<Response> OnderhoudsOpdrachtAfronden(Guid autoId)
     {
-        ArgumentNullException.ThrowIfNull(autoId);
+        var onderhoudsopdracht = _repository.GetByAutoId(autoId) 
+            ?? throw new KeyNotFoundException($"Onderhoudsopdracht with AutoId {autoId} not found.");
 
-        var onderhoudsopdracht = _repository.GetByAutoId(autoId);
+        await _repository.UpdateStatusAsync(autoId, OnderhoudsopdrachtStatus.Afgerond);
 
-        if (onderhoudsopdracht != null)
+        await _publisher.PublishOnderhoudsopdrachtAfgerond(onderhoudsopdracht);
+        _logger.LogInformation("Onderhoudsopdracht afgerond for AutoId: {AutoId}", autoId);
+
+        return new Response
         {
-            await _publisher.PublishOnderhoudsopdrachtAfgerond(onderhoudsopdracht);
-            _logger.LogInformation("Onderhoudsopdracht afgerond for AutoId: {AutoId}", autoId);
-        }
+            Message = "Onderhoudsopdracht succesvol afgerond",
+            Success = true
+        };
+    }
 
+    public async Task<Response> OnderhoudsOpdrachtStarten(Guid autoId, OnderhoudsopdrachtStarten opdrachtStarten)
+    {
+        ArgumentNullException.ThrowIfNull(opdrachtStarten);
+
+        var onderhoudsopdracht = _repository.GetByAutoId(autoId)
+            ?? throw new KeyNotFoundException($"Onderhoudsopdracht with AutoId {autoId} not found.");
+
+        onderhoudsopdracht.MonteurKilometerstand = opdrachtStarten.MonteurKilometerstand;
+        onderhoudsopdracht.Status = OnderhoudsopdrachtStatus.InUitvoering;
+
+        await _repository.UpdateAsync(onderhoudsopdracht);
+        await _publisher.PublishOnderhoudsopdrachtGestart(autoId);
+
+        return new Response
+        {
+            Message = "Onderhoudsopdracht gestart voor: " + onderhoudsopdracht.Kenteken,
+            Success = true
+        };
     }
 }

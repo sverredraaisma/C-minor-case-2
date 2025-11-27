@@ -76,7 +76,7 @@ public class FileStorageService(
     private RegistratieVerzoek BuildRegistratieVerzoekModel(OnderhoudsopdrachtAfgerond eventArgs)
     {
         Guid registratieVerzoekId = Guid.NewGuid();
-        var filePath = BuildFilePath(eventArgs.Keuringsdatum, eventArgs.Kenteken, registratieVerzoekId);
+        var filePath = BuildFilePath(eventArgs.Keuringsdatum, eventArgs.Kenteken, eventArgs.CorrelationId);
         var auto = registratieRepository.GetAuto(eventArgs);
         
         return new RegistratieVerzoek()
@@ -92,7 +92,7 @@ public class FileStorageService(
     {
         Guid registratieReactieId = Guid.NewGuid();
             
-        var filePath = BuildFilePath(eventArgs.Keuringsdatum, eventArgs.Kenteken, registratieReactieId);
+        var filePath = BuildFilePath(eventArgs.Keuringsdatum, eventArgs.Kenteken, eventArgs.CorrelationId);
         var registratie = registratieRepository.GetVerzoek(registrationId);
         var auto = registratieRepository.GetAuto(eventArgs);
 

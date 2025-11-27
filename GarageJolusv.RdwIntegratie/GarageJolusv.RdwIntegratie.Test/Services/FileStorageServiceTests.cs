@@ -127,9 +127,9 @@ public class FileStorageServiceTests: IDisposable
         var result = sut.SaveRegistrationFile(testDocument.Object, onderhoudsOpdrachtEvent);
         
         // Assert
-        Assert.True(File.Exists($"./test-verzoeken/21-10-2025-13-BS-RD-{verzoek.Id}.xml"));
+        Assert.True(File.Exists($"./test-verzoeken/21-10-2025-13-BS-RD-{onderhoudsOpdrachtEvent.CorrelationId}.xml"));
         Assert.Equal(result, verzoek.Id);
-        Assert.Equal($"21-10-2025-13-BS-RD-{verzoek.Id}.xml", verzoek.FilePath);
+        Assert.Equal($"21-10-2025-13-BS-RD-{onderhoudsOpdrachtEvent.CorrelationId}.xml", verzoek.FilePath);
         Assert.Equal(onderhoudsOpdrachtEvent.Keuringsdatum.ToUniversalTime(), verzoek.RegistratieDatum);
         Assert.Equal(auto, verzoek.Auto);
     }

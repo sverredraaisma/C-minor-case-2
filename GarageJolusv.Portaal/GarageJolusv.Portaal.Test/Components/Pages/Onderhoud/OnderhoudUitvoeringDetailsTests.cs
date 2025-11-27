@@ -254,6 +254,8 @@ public class OnderhoudUitvoeringDetailsTests: TestContext
     public async Task OnderhoudsUitvoeringDetails_ShouldWerkzaamheden_InDropdown()
     {
         // Arrange
+        var original = CultureInfo.DefaultThreadCurrentCulture;
+        CultureInfo.DefaultThreadCurrentCulture = new CultureInfo("nl-NL");
         _onderhoudAgentMock
             .Setup(x => x.GetOnderhoudsopdrachtAsync(It.IsAny<Guid>()))
             .ReturnsAsync(

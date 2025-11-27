@@ -22,7 +22,20 @@ public class OnderhoudRepository : IOnderhoudRepository
 
     public IEnumerable<Onderhoudsopdracht> GetAll()
     {
-        return _context.Onderhoudsopdrachten.OrderBy(o => o.InsertedAt).ToList();
+        return _context
+            .Onderhoudsopdrachten.Where(o => o.Status != OnderhoudsopdrachtStatus.Afgerond)
+            .OrderBy(o => o.InsertedAt).ToList();
+    }
+
+    public IEnumerable<Onderhoudsopdracht> GetAllAfgerondOnderhoudsopdrachten()
+    {
+        return _context
+            .Onderhoudsopdrachten       
+            .Include(o => o.Werkzaamheden)
+            .Include(o => o.UurtariefWerkzaamheden)
+            .ThenInclude(u => u.Werkzaamheid)
+            .Where(o => o.Status == OnderhoudsopdrachtStatus.Afgerond)
+            .OrderBy(o => o.InsertedAt).ToList();
     }
 
     public Onderhoudsopdracht? GetByAutoId(Guid autoId)

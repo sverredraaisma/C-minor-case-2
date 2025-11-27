@@ -26,6 +26,13 @@ public class OnderhoudsopdrachtController : ControllerBase
         return _onderhoudsopdrachtService.GetAllOnderhoudsopdrachten();
     }
     
+    [HttpGet("Afgerond")]
+    public IEnumerable<Onderhoudsopdracht> GetAllAfgerondeOnderhoudsopdrachten()
+    {
+        _logger.LogInformation("Fetching all afgeronde onderhoudsopdrachten");
+        return _onderhoudsopdrachtService.GetAllAfgerondeOnderhoudsopdrachten();
+    }
+    
     [HttpGet("{autoId}")]
     public Onderhoudsopdracht GetOnderhoudsopdrachtByAutoId([FromRoute] Guid autoId)
     {

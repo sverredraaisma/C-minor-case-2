@@ -670,6 +670,4 @@ public class OnderhoudUitvoeringDetailsTests: TestContext
 
         Assert.Equal("€ \n                                79,98", totaal);
     }
-
-
 }

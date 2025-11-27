@@ -1,0 +1,74 @@
+@page "/Factuur/{autoId}"
+@using GarageJolusv.Portaal.Models.Administratie
+
+@if (Onderhoudsopdracht == null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <div class="card mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Verricht Onderhoud</h5>
+        </div>
+
+        <ul class="list-group list-group-flush">
+            @foreach (var werkzaamheid in Onderhoudsopdracht.Werkzaamheden)
+            {
+                <li class="list-group-item d-flex justify-content-between">
+                    <span>@werkzaamheid.Naam</span>
+                    <span class="fw-bold">€ @werkzaamheid.Prijs</span>
+                </li>
+            }
+            @foreach (var uurtariefWerkzaamheid in Onderhoudsopdracht.UurtariefWerkzaamheden)
+            {
+                <li class="list-group-item d-flex justify-content-between">
+                    <span>@uurtariefWerkzaamheid.beschrijving</span>
+                    <span>
+                        <bold>Duur @uurtariefWerkzaamheid.Uren:@uurtariefWerkzaamheid.Minuten</bold>
+                    </span>
+                    <span class="fw-bold">€ @uurtariefWerkzaamheid.Prijs()</span>
+                </li>
+            }
+        </ul>
+    </div>
+    <div class="row">
+        <!-- Eigenaar -->
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-header">
+                    <h5 class="mb-0">Eigenaar Details</h5>
+                </div>
+
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Naam</label>
+                        <p class="form-control-plaintext naam-eigenaar">@Onderhoudsopdracht.NaamEigenaar</p>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Telefoonnummer</label>
+                        <p class="form-control-plaintext telefoonnummer-eigenaar">@Onderhoudsopdracht.Telefoonnummer</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-header">
+                    <h5 class="mb-0">Afronding</h5>
+                </div>
+
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Totaal</label>
+                        <p class="form-control-plaintext totaal-kosten">€
+                            @(Onderhoudsopdracht.Werkzaamheden.Select(w => w.Prijs).Sum() +
+                            Onderhoudsopdracht.UurtariefWerkzaamheden.Select(uw => uw.Prijs()).Sum())</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}

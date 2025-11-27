@@ -7,6 +7,7 @@ public interface IOnderhoudRepository
 {
     void Create(Onderhoudsopdracht onderhoudsopdracht);
     IEnumerable<Onderhoudsopdracht> GetAll();
+    IEnumerable<Onderhoudsopdracht> GetAllAfgerondOnderhoudsopdrachten();
     IEnumerable<Werkzaamheid> GetAllWerkzaamheden();
     void AddWerkzaamheidToOnderhoudsOpdracht(Guid autoId, Guid werkzaamheidId);
     void AddUurtariefWerkzaamheidToOnderhoudsOpdracht(AddUurtariefWerkzaamheidToOnderhoudsopdracht werkzaamheid);

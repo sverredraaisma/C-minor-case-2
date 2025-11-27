@@ -1,0 +1,38 @@
+@page "/Factuur"
+@rendermode InteractiveServer
+<PageTitle>Overzicht van Onderhoudsopdrachten</PageTitle>
+
+@if (onderhoudsopdrachten == null || onderhoudsopdrachten.Count() == 0)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <div class="container-fluid mt-3">
+        <table class="table table-hover">
+            <thead class="table-dark">
+            <tr>
+                <th>Kenteken</th>
+                <th>Totaal</th>
+                <th>Acties</th>
+            </tr>
+            </thead>
+            <tbody>
+            @foreach (var opdracht in onderhoudsopdrachten)
+            {
+                <tr>
+                    <td>@opdracht.Kenteken</td>
+                    <td>    <p class="form-control-plaintext totaal-kosten">€ 
+                        @(opdracht.Werkzaamheden.Select(w => w.Prijs).Sum() +
+                        opdracht.UurtariefWerkzaamheden.Select(uw => uw.Prijs()).Sum())</p></td>
+                    <td>
+                        <button class="btn btn-primary" @onclick="() => HandleNavigateToOnderhoud(opdracht.AutoId, opdracht.Kenteken)">
+                            Details
+                        </button>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}

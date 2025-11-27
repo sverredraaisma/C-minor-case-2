@@ -27,6 +27,21 @@ public class OnderhoudAgent(
         }
     }
     
+    public async Task<IEnumerable<Onderhoudsopdracht>> GetAllAfgerondeOnderhoudsopdrachtenAsync()
+    {
+        try
+        {
+            return await _baseUrl
+                .AppendPathSegment("Onderhoudsopdracht/Afgerond")
+                .GetJsonAsync<IEnumerable<Onderhoudsopdracht>>();
+        }
+        catch (FlurlHttpException e)
+        {
+            logger.LogError(e, "Failed to retrieve onderhoudsopdrachten from {Url}", e.Call?.Request?.Url);
+            return [];
+        }
+    }
+
     public async Task<Onderhoudsopdracht> GetOnderhoudsopdrachtAsync(Guid id)
     {
         try

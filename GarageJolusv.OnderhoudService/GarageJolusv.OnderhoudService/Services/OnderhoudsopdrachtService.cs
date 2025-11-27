@@ -32,6 +32,11 @@ public class OnderhoudsopdrachtService : IOnderhoudsopdrachtService
         return _repository.GetAll();
     }
     
+    public IEnumerable<Onderhoudsopdracht> GetAllAfgerondeOnderhoudsopdrachten()
+    {
+        return _repository.GetAllAfgerondOnderhoudsopdrachten();
+    }
+    
     public Onderhoudsopdracht GetById(Guid id)
     {
         return _repository.GetByAutoId(id);

@@ -9,6 +9,7 @@ public interface IOnderhoudsopdrachtService
 {
     void CreateOnderhoudsopdracht(Onderhoudsopdracht onderhoudsopdracht);
     IEnumerable<Onderhoudsopdracht> GetAllOnderhoudsopdrachten();
+    IEnumerable<Onderhoudsopdracht> GetAllAfgerondeOnderhoudsopdrachten();
     Onderhoudsopdracht GetById(Guid id);
     void AddWerkzaamheidToOnderhoudsOpdracht(Guid autoId, Guid werkzaamheidId);
     void AddUurtariefWerkzaamheidToOnderhoudsOpdracht(AddUurtariefWerkzaamheidToOnderhoudsopdracht werkzaamheid);

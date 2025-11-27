@@ -14,4 +14,5 @@ public interface IOnderhoudAgent
     Task<Response> AfrondenOnderhoudsopdrachtAsync(Guid opdrachtId);
     Task<Response> StartenOnderhoudsopdrachtAsync(Guid opdrachtId, uint kilometerstand);
     Task<Response> StartGegevensToevoegenAsync(Guid autoId, int MonteurKilometerstand);
+    Task<IEnumerable<Onderhoudsopdracht>> GetAllAfgerondeOnderhoudsopdrachtenAsync();
 }

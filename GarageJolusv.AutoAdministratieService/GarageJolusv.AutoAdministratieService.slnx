@@ -2,10 +2,11 @@
   <Folder Name="/Solution Items/">
     <File Path="GarageJolusv.AutoAdministratieService.pipeline.yml" />
     <File Path="global.json" />
-    <File Path="nuget.config" />
+    <File Path="NuGet.config" />
     <File Path="AutoAdministratieService.compose.yml" />
   </Folder>
   <Project Path="../GarageJolusv.CommunicationModels/GarageJolusv.CommunicationModels/GarageJolusv.CommunicationModels.csproj" />
+  <Project Path="GarageJolusv.AutoAdministratieService.Integration.Test\GarageJolusv.AutoAdministratieService.Integration.Test.csproj" Type="Classic C#" />
   <Project Path="GarageJolusv.AutoAdministratieService.Test/GarageJolusv.AutoAdministratieService.Test.csproj" />
   <Project Path="GarageJolusv.AutoAdministratieService/GarageJolusv.AutoAdministratieService.csproj" />
 </Solution>

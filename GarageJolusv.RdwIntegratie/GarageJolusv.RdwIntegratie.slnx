@@ -6,6 +6,7 @@
     <File Path="RdwIntegratie.compose.yml" />
   </Folder>
   <Project Path="../GarageJolusv.CommunicationModels/GarageJolusv.CommunicationModels/GarageJolusv.CommunicationModels.csproj" />
+  <Project Path="GarageJolusv.RdwIntegratie.Spec.Test/GarageJolusv.RdwIntegratie.Spec.Test.csproj" Id="059f63e2-c8a7-4fc7-9571-f2ff9a29544c" />
   <Project Path="GarageJolusv.RdwIntegratie.Test/GarageJolusv.RdwIntegratie.Test.csproj" />
   <Project Path="GarageJolusv.RdwIntegratie/GarageJolusv.RdwIntegratie.csproj" />
 </Solution>

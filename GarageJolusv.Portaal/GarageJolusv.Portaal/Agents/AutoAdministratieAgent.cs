@@ -3,6 +3,7 @@ using Flurl.Http;
 using GarageJolusv.CommunicationModels.AutoAdministratieService.Models;
 using GarageJolusv.CommunicationModels.AutoAdministratieService.Commands.Onderhoudsopdracht;
 using GarageJolusv.Portaal.Models.Administratie;
+using Auto = GarageJolusv.CommunicationModels.AutoAdministratieService.Models.Auto;
 
 namespace GarageJolusv.Portaal.Agents;
 
@@ -12,19 +13,21 @@ public class AutoAdministratieAgent(
 {
     private readonly string _baseUrl = agentUrl.Url;
     
-    public async Task<CreateOnderhoudsopdrachtResponse> CreateOnderhoudsopdracht(Onderhoudsopdracht opdracht)
+    public async Task<CreateOnderhoudsopdrachtResponse> CreateOnderhoudsopdrachtAsync(Onderhoudsopdracht opdracht)
     {
         var command = new CreateOnderhoudsopdracht
         {
             Kenteken = opdracht.Kenteken,
-            NaamEigenaar = opdracht.NaamEigenaar,
+            NaamEigenaar = opdracht.NaamBestuurder,
             Telefoonnummer = opdracht.Telefoonnummer,
             Kilometerstand = (uint) opdracht.Kilometerstand,
             Merk = opdracht.Merk,
             Type = opdracht.Type,
             MotorType = opdracht.MotorType!.Value,
             Onderhoudsomschrijving = opdracht.Onderhoudsomschrijving,
-            IsApkKeuring = opdracht.IsApkKeuring
+            IsApkKeuring = opdracht.IsApkKeuring,
+            Adres = opdracht.Adres,
+            LeaseBedrijfId = opdracht.LeaseBedrijfId
         };
 
         try
@@ -55,7 +58,7 @@ public class AutoAdministratieAgent(
         }
     }
 
-    public async Task<IEnumerable<Auto>> GetAllAutosOpTerrein()
+    public async Task<IEnumerable<Auto>> GetAllAutosOpTerreinAsync()
     {
         try
         {
@@ -70,7 +73,7 @@ public class AutoAdministratieAgent(
         }
     }
 
-    public async Task<bool> SetAutoBestuurderGebeld(Guid id)
+    public async Task<bool> SetAutoBestuurderGebeldAsync(Guid id)
     {
         try
         {
@@ -94,13 +97,37 @@ public class AutoAdministratieAgent(
         }
     }
 
-    public async Task<bool> SetAutoOpgehaald(Guid id)
+    public async Task<bool> SetAutoOpgehaaldAsync(Guid id)
     {
         try
         {
             await _baseUrl
                 .AppendPathSegment(id)
                 .AppendPathSegment("Opgehaald")
+                .PostAsync();
+            return true;
+        }
+        catch (FlurlHttpException e)
+        {
+            if (e.StatusCode == null)
+            {
+                logger.LogError("No Connection was able to be made to {}", e.Call.Request.Url);
+            }
+            else
+            {
+                logger.LogError(e.Message);
+            }
+            return false;
+        }
+    }
+
+    public async Task<bool> SetSteekproefUitgevoerdAsync(Guid id)
+    {
+        try
+        {
+            await _baseUrl
+                .AppendPathSegment(id)
+                .AppendPathSegment("SteekproefUitgevoerd")
                 .PostAsync();
             return true;
         }

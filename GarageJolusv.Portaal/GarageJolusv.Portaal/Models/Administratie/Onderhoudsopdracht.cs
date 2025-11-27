@@ -11,11 +11,17 @@ public class Onderhoudsopdracht
     
     [Required(ErrorMessage = "De naam van de eigenaar is verplicht.")] 
     [MaxLength(200, ErrorMessage = "De naam van de eigenaar mag niet langer zijn dan 200 tekens.")]
-    public string NaamEigenaar { get; set; } = null!;
+    public string NaamBestuurder { get; set; } = null!;
     
     [Required(ErrorMessage = "Het telefoonnummer is verplicht.")] 
     [Phone(ErrorMessage = "Het telefoonnummer is niet geldig.")]
     public string Telefoonnummer { get; set; } = null!;
+
+    [Required(ErrorMessage = "Het adres is verplicht.")]
+    [MaxLength(200, ErrorMessage = "Het adres mag niet langer zijn dan 200 tekens.")]
+    public string Adres { get; set; } = null!;
+    
+    public Guid? LeaseBedrijfId { get; set; }
 
     [Required(ErrorMessage = "De kilometerstand is verplicht.")]
     [Range(0, uint.MaxValue, ErrorMessage = "De kilometerstand moet groter zijn dan 0.")]

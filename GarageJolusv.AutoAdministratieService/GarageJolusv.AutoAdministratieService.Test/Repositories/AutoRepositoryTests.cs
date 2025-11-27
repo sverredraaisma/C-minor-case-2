@@ -42,9 +42,10 @@ public class AutoRepositoryTests : IDisposable
                 {
                     Id = Guid.NewGuid(),
                     Kenteken = "123",
-                    NaamEigenaar = "Luuk",
+                    NaamBestuurder = "Luuk",
                     Status = AutoStatus.InSysteem,
-                    Telefoonnummer = "0612345678"
+                    Telefoonnummer = "0612345678",
+                    Adres = "adres"
                 });
             
             context.Autos.Add(
@@ -52,9 +53,10 @@ public class AutoRepositoryTests : IDisposable
                 {
                     Id = Guid.NewGuid(),
                     Kenteken = "124",
-                    NaamEigenaar = "Sverre",
+                    NaamBestuurder = "Sverre",
                     Status = AutoStatus.Aangemeld,
-                    Telefoonnummer = "0612345678"
+                    Telefoonnummer = "0612345678",
+                    Adres = "adres"
                 });
             
             context.SaveChanges();
@@ -81,9 +83,10 @@ public class AutoRepositoryTests : IDisposable
                 {
                     Id = Guid.NewGuid(),
                     Kenteken = "123",
-                    NaamEigenaar = "Luuk",
+                    NaamBestuurder = "Luuk",
                     Status = AutoStatus.InSysteem,
-                    Telefoonnummer = "0612345678"
+                    Telefoonnummer = "0612345678",
+                    Adres = "adres"
                 });
             context.SaveChanges();
         }
@@ -110,9 +113,10 @@ public class AutoRepositoryTests : IDisposable
                 {
                     Id = Guid.NewGuid(),
                     Kenteken = "123",
-                    NaamEigenaar = "Luuk",
+                    NaamBestuurder = "Luuk",
                     Status = AutoStatus.InSysteem,
-                    Telefoonnummer = "0612345678"
+                    Telefoonnummer = "0612345678",
+                    Adres = "adres"
                 });
             context.SaveChanges();
         }
@@ -139,9 +143,10 @@ public class AutoRepositoryTests : IDisposable
                 {
                     Id = id,
                     Kenteken = "123",
-                    NaamEigenaar = "Luuk",
+                    NaamBestuurder = "Luuk",
                     Status = AutoStatus.InSysteem,
-                    Telefoonnummer = "0612345678"
+                    Telefoonnummer = "0612345678",
+                    Adres = "adres"
                 });
             context.SaveChanges();
         }
@@ -168,9 +173,10 @@ public class AutoRepositoryTests : IDisposable
                 {
                     Id = Guid.NewGuid(),
                     Kenteken = "123",
-                    NaamEigenaar = "Luuk",
+                    NaamBestuurder = "Luuk",
                     Status = AutoStatus.InSysteem,
-                    Telefoonnummer = "0612345678"
+                    Telefoonnummer = "0612345678",
+                    Adres = "adres"
                 });
             context.SaveChanges();
         }
@@ -198,9 +204,10 @@ public class AutoRepositoryTests : IDisposable
         {
             Id = id,
             Kenteken = "123",
-            NaamEigenaar = "Luuk",
+            NaamBestuurder = "Luuk",
             Status = AutoStatus.InSysteem,
-            Telefoonnummer = "0612345678"
+            Telefoonnummer = "0612345678",
+            Adres = "adres"
         });
         
         // Assert
@@ -209,7 +216,7 @@ public class AutoRepositoryTests : IDisposable
         Assert.Equal("123", assertContext.Autos.First().Kenteken);
         Assert.Equal(AutoStatus.InSysteem, assertContext.Autos.First().Status);
         Assert.Equal(id, assertContext.Autos.First().Id);
-        Assert.Equal("Luuk", assertContext.Autos.First().NaamEigenaar);
+        Assert.Equal("Luuk", assertContext.Autos.First().NaamBestuurder);
     }
     
     [Fact]
@@ -224,9 +231,10 @@ public class AutoRepositoryTests : IDisposable
                 {
                     Id = id,
                     Kenteken = "123",
-                    NaamEigenaar = "Luuk",
+                    NaamBestuurder = "Luuk",
                     Status = AutoStatus.InSysteem,
-                    Telefoonnummer = "0612345678"
+                    Telefoonnummer = "0612345678",
+                    Adres = "adres"
                 });
             context.SaveChanges();
         }
@@ -254,9 +262,10 @@ public class AutoRepositoryTests : IDisposable
                 {
                     Id = Guid.NewGuid(),
                     Kenteken = "123",
-                    NaamEigenaar = "Luuk",
+                    NaamBestuurder = "Luuk",
                     Status = AutoStatus.InSysteem,
-                    Telefoonnummer = "0612345678"
+                    Telefoonnummer = "0612345678",
+                    Adres = "adres"
                 });
             context.SaveChanges();
         }

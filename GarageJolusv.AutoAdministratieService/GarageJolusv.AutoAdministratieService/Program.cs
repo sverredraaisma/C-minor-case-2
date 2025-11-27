@@ -22,6 +22,7 @@ builder.Services.AddDbContext<AutoAdministratieContext>(b =>
 );
 
 builder.Services.AddScoped<IAutoRepository, AutoRepository>();
+builder.Services.AddScoped<ILeaseBedrijfRepository, LeaseBedrijfRepository>();
 builder.Services.AddScoped<IAutoPublisher, AutoPublisher>();
 builder.Services.AddScoped<IOnderhoudsopdrachtPublisher, OnderhoudsopdrachtPublisher>();
 builder.Services.AddScoped<IOnderhoudsopdrachtService, OnderhoudsopdrachtService>();
@@ -38,6 +39,7 @@ policy.Execute(() =>
     using var scope = app.Services.CreateScope();
     var context = scope.ServiceProvider.GetRequiredService<AutoAdministratieContext>();
     context.Database.EnsureCreated();
+    LeaseBedrijfSeed.Initialize(context);
 });
 
 // Configure the HTTP request pipeline.

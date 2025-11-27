@@ -1,5 +1,5 @@
 @page "/Administratie/AutosOpTerrein"
-@using GarageJolusv.Portaal.Models.Administratie
+@using GarageJolusv.CommunicationModels.AutoAdministratieService.Models
 @rendermode InteractiveServer
 <h3 class="display-4 mb-4">Autos Op Terrein</h3>
 
@@ -13,9 +13,11 @@
         <thead class="table-dark">
             <tr>
                 <th>Kenteken</th>
-                <th>Eigenaar</th>
-                <th>Telefoonnummer</th>
+                <th>Bestuurder</th>
+                <th>Telefoonnummer bestuurder</th>
                 <th>Status</th>
+                <th>Leasebedrijf</th>
+                <th>Adres</th>
                 <th>Acties</th>
             </tr>
         </thead>
@@ -24,17 +26,35 @@
         {
             <tr>
                 <td class="auto-kenteken">@auto.Kenteken</td>
-                <td class="auto-eigenaar">@auto.NaamEigenaar</td>
+                <td class="auto-eigenaar">@auto.NaamBestuurder</td>
                 <td class="auto-telefoonnummer">@auto.Telefoonnummer</td>
                 <td class="auto-status">@auto.Status</td>
-                <td class="auto-action-buttons">
-                    @if (auto.Status == AutoStatus.Afgemeld)
+                <td class="auto-leasebedrijf">
+                    @if (auto.LeaseBedrijf != null)
                     {
-                        <button class="auto-bestuurder-gebeld btn btn-primary" @onclick="async () => await SetAutoBestuurderGebeld(auto)">Bestuurder is gebeld</button>
+                        @auto.LeaseBedrijf
                     }
-                    @if (auto.Status == AutoStatus.BestuurderGebeld)
+                    else
                     {
-                        <button class="auto-opgehaald btn btn-primary" @onclick="async () => await SetAutoOpgehaald(auto)">Auto is opgehaald</button>
+                        <span>Niet van toepassing</span>
+                    }
+                </td>
+                <td class="auto-adres">@auto.Adres</td>
+                <td class="auto-action-buttons">
+                    @switch (auto.Status)
+                    {
+                        case AutoStatus.InSteekProef:
+                            <button class="auto-steekproef-uitgevoerd btn btn-primary" @onclick="async () => await SetSteekproefUitgevoerdAsync(auto)">Steekproef is uitgevoerd</button>
+                            break;
+                        case AutoStatus.Afgemeld:
+                            <button class="auto-bestuurder-gebeld btn btn-primary" @onclick="async () => await SetAutoBestuurderGebeldAsync(auto)">Bestuurder is gebeld</button>
+                            break;
+                        case AutoStatus.BestuurderGebeld:
+                            <button class="auto-opgehaald btn btn-primary" @onclick="async () => await SetAutoOpgehaaldAsync(auto)">Auto is opgehaald</button>
+                            break;
+                        default:
+                            <span>Geen actie mogelijk momenteel</span>
+                            break;
                     }
                 </td>
             </tr>

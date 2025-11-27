@@ -4,8 +4,10 @@ using GarageJolusv.Portaal.Components;
 var builder = WebApplication.CreateBuilder(args);
 
 AgentUrl<AutoAdministratieAgent>.AddUrlToBuilder(builder, "AutoAdministratie");
+AgentUrl<LeaseBedrijfAgent>.AddUrlToBuilder(builder, "LeaseBedrijf");
 AgentUrl<OnderhoudAgent>.AddUrlToBuilder(builder, "Onderhoud");
 builder.Services.AddScoped<IAutoAdministratieAgent, AutoAdministratieAgent>();
+builder.Services.AddScoped<ILeaseBedrijfAgent, LeaseBedrijfAgent>();
 builder.Services.AddScoped<IOnderhoudAgent, OnderhoudAgent>();
 
 // Add services to the container.

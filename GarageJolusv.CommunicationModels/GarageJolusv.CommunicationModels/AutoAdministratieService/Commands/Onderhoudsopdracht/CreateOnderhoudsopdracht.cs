@@ -15,6 +15,8 @@ namespace GarageJolusv.CommunicationModels.AutoAdministratieService.Commands.Ond
 /// </summary>
 public record CreateOnderhoudsopdracht
 {
+    public Guid? LeaseBedrijfId { get; init; } = null;
+    
     [StringLength(20)]
     [Required(AllowEmptyStrings = false)]
     public required string Kenteken{ get; init; }
@@ -22,6 +24,10 @@ public record CreateOnderhoudsopdracht
     [StringLength(200)]
     [Required(AllowEmptyStrings = false)]
     public required string NaamEigenaar{ get; init; }
+    
+    [StringLength(200)]
+    [Required(AllowEmptyStrings = false)]
+    public required string Adres{ get; init; }
 
     [StringLength(20)]
     [Required(AllowEmptyStrings = false)]

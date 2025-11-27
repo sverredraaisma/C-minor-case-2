@@ -1,5 +1,6 @@
 using GarageJolusv.AutoAdministratieService.EFMappings;
 using GarageJolusv.AutoAdministratieService.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace GarageJolusv.AutoAdministratieService.Repositories;
 
@@ -7,17 +8,23 @@ public class AutoRepository(AutoAdministratieContext context) : IAutoRepository
 {
     public IEnumerable<Auto> GetAutosOpTerrein()
     {
-        return context.Autos.Where(a => a.Status != AutoStatus.InSysteem);
+        return context.Autos
+            .Include(a => a.LeaseBedrijf)
+            .Where(a => a.Status != AutoStatus.InSysteem);
     }
 
     public Auto? GetAuto(Guid id)
     {
-        return context.Autos.FirstOrDefault(a => a.Id == id);
+        return context.Autos
+            .Include(a => a.LeaseBedrijf)
+            .FirstOrDefault(a => a.Id == id);
     }
 
     public Auto? GetAutoByKenteken(string kenteken)
     {
-        return context.Autos.FirstOrDefault(a => a.Kenteken == kenteken);
+        return context.Autos
+            .Include(a => a.LeaseBedrijf)
+            .FirstOrDefault(a => a.Kenteken == kenteken);
     }
 
     public void AddAuto(Auto auto)

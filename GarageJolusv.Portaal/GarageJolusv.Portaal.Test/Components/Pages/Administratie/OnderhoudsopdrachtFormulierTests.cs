@@ -1,4 +1,5 @@
 using System.Text;
+using AngleSharp.Dom;
 using Bunit;
 using GarageJolusv.CommunicationModels.AutoAdministratieService.Commands.Onderhoudsopdracht;
 using GarageJolusv.CommunicationModels.AutoAdministratieService.Models;
@@ -13,10 +14,32 @@ namespace GarageJolusv.Portaal.Test.Components.Pages.Administratie;
 public class OnderhoudsopdrachtFormulierTests : BunitContext
 {
     private readonly Mock<IAutoAdministratieAgent> _mockAutoAdministratieAgent = new();
+    private readonly Mock<ILeaseBedrijfAgent> _mockLeaseBedrijfAgent = new();
     
     public OnderhoudsopdrachtFormulierTests()
     {
+        Services.AddSingleton(_mockLeaseBedrijfAgent.Object);
         Services.AddSingleton(_mockAutoAdministratieAgent.Object);
+    }
+    
+    [Fact]
+    public void OnderhoudsopdrachtFormulier_ShouldShowLeaseBedrijfOptionsAsDropdownInCorrectOrder()
+    {
+        // Arrange
+        _mockLeaseBedrijfAgent.Setup(m => m.GetAllLeaseBedrijvenAsync())
+            .ReturnsAsync(new List<LeaseBedrijf>
+            {
+                new() { Id = Guid.NewGuid(), Naam = "LeaseBedrijf2", Adres = "adres", Telefoonnummer = "0687654321" },
+                new() { Id = Guid.NewGuid(), Naam = "LeaseBedrijf1", Adres = "adres", Telefoonnummer = "0612345678" },
+            });
+        
+        // Act
+        var render = Render<OnderhoudsopdrachtFormulier>();
+        var options = render.FindAll(".leasebedrijf-input select option");
+        
+        // Assert
+        Assert.Contains("LeaseBedrijf1", options[1].GetInnerText());
+        Assert.Contains("LeaseBedrijf2", options[2].GetInnerText());
     }
     
     [Fact]
@@ -29,7 +52,7 @@ public class OnderhoudsopdrachtFormulierTests : BunitContext
         // Assert
         _mockAutoAdministratieAgent
             .Verify(
-                m => m.CreateOnderhoudsopdracht(It.IsAny<Onderhoudsopdracht>()), 
+                m => m.CreateOnderhoudsopdrachtAsync(It.IsAny<Onderhoudsopdracht>()), 
                 Times.Never);
     }
     
@@ -50,6 +73,7 @@ public class OnderhoudsopdrachtFormulierTests : BunitContext
         Assert.Contains("Het type is verplicht.", render.Find(".type-input").InnerHtml);
         Assert.Contains("Het motor type is verplicht.", render.Find(".motor-type-input").InnerHtml);
         Assert.Contains("De onderhoudsomschrijving is verplicht.", render.Find(".onderhoudsomschrijving-input").InnerHtml);
+        Assert.Contains("Het adres is verplicht.", render.Find(".adres-input").InnerHtml);
     }
     
     [Fact]
@@ -151,11 +175,25 @@ public class OnderhoudsopdrachtFormulierTests : BunitContext
     }
     
     [Fact]
+    public void Submitting_ShouldShowAdresMaxLengthError_WhenAdresFieldIsTooLong()
+    {
+        // Arrange
+        var render = Render<OnderhoudsopdrachtFormulier>();
+        
+        // Act
+        render.Find(".adres-input input").Change(new StringBuilder().Append('a', 201).ToString());
+        render.Find("button[type=\"submit\"]").Click();
+        
+        // Assert
+        Assert.Contains("Het adres mag niet langer zijn dan 200 tekens.", render.Find(".adres-input").InnerHtml);
+    }
+    
+    [Fact]
     public void Submitting_ShouldSubmit_WhenFormIsValid()
     {
         // Arrange
         var render = Render<OnderhoudsopdrachtFormulier>();
-        _mockAutoAdministratieAgent.Setup(m => m.CreateOnderhoudsopdracht(It.IsAny<Onderhoudsopdracht>()))
+        _mockAutoAdministratieAgent.Setup(m => m.CreateOnderhoudsopdrachtAsync(It.IsAny<Onderhoudsopdracht>()))
             .ReturnsAsync(new CreateOnderhoudsopdrachtResponse
             {
                 Message = "Opdracht is aangemaakt",
@@ -171,16 +209,17 @@ public class OnderhoudsopdrachtFormulierTests : BunitContext
         render.Find(".type-input input").Change("<TYPE>");
         render.Find(".motor-type-input select").Change(MotorTypes.Hybride);
         render.Find(".onderhoudsomschrijving-input input").Change("<ONDERHOUDSOMSCHRIJVING>");
+        render.Find(".adres-input input").Change("<ADRES>");
         render.Find(".is-apk-keuring-input input").Change(true);
         
         render.Find("button[type=\"submit\"]").Click();
         
         // Assert
         _mockAutoAdministratieAgent
-            .Verify(m => m.CreateOnderhoudsopdracht(
+            .Verify(m => m.CreateOnderhoudsopdrachtAsync(
                 It.Is<Onderhoudsopdracht>(opdracht =>
                     opdracht.Kenteken == "123456789" &&
-                    opdracht.NaamEigenaar == "<NAME>" &&
+                    opdracht.NaamBestuurder == "<NAME>" &&
                     opdracht.Kilometerstand == 123456 &&
                     opdracht.Telefoonnummer == "0612345678" &&
                     opdracht.Merk == "<MERK>" &&
@@ -196,7 +235,7 @@ public class OnderhoudsopdrachtFormulierTests : BunitContext
     {
         // Arrange
         var render = Render<OnderhoudsopdrachtFormulier>();
-        _mockAutoAdministratieAgent.Setup(m => m.CreateOnderhoudsopdracht(It.IsAny<Onderhoudsopdracht>()))
+        _mockAutoAdministratieAgent.Setup(m => m.CreateOnderhoudsopdrachtAsync(It.IsAny<Onderhoudsopdracht>()))
             .ReturnsAsync(new CreateOnderhoudsopdrachtResponse
             {
                 Message = "Opdracht is aangemaakt",
@@ -212,6 +251,7 @@ public class OnderhoudsopdrachtFormulierTests : BunitContext
         render.Find(".type-input input").Change("<TYPE>");
         render.Find(".motor-type-input select").Change(MotorTypes.Hybride);
         render.Find(".onderhoudsomschrijving-input input").Change("<ONDERHOUDSOMSCHRIJVING>");
+        render.Find(".adres-input input").Change("<ADRES>");
         render.Find(".is-apk-keuring-input input").Change(true);
         
         render.Find("button[type=\"submit\"]").Click();

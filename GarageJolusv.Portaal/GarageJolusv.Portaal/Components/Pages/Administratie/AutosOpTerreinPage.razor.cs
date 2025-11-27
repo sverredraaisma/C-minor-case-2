@@ -1,5 +1,5 @@
+using GarageJolusv.CommunicationModels.AutoAdministratieService.Models;
 using GarageJolusv.Portaal.Agents;
-using GarageJolusv.Portaal.Models.Administratie;
 using Microsoft.AspNetCore.Components;
 
 namespace GarageJolusv.Portaal.Components.Pages.Administratie;
@@ -11,13 +11,13 @@ public partial class AutosOpTerreinPage(IAutoAdministratieAgent agent) : Compone
     
     protected override async Task OnInitializedAsync()
     {
-        Autos = await agent.GetAllAutosOpTerrein();
+        Autos = await agent.GetAllAutosOpTerreinAsync();
     }
 
-    private async Task SetAutoBestuurderGebeld(Auto auto)
+    private async Task SetAutoBestuurderGebeldAsync(Auto auto)
     {
         ResultMessage = null;
-        if (await agent.SetAutoBestuurderGebeld(auto.Id))
+        if (await agent.SetAutoBestuurderGebeldAsync(auto.Id))
         {
             auto.Status = AutoStatus.BestuurderGebeld;
         }
@@ -28,12 +28,26 @@ public partial class AutosOpTerreinPage(IAutoAdministratieAgent agent) : Compone
         StateHasChanged();
     }
     
-    private async Task SetAutoOpgehaald(Auto auto)
+    private async Task SetAutoOpgehaaldAsync(Auto auto)
     {
         ResultMessage = null;
-        if (await agent.SetAutoOpgehaald(auto.Id))
+        if (await agent.SetAutoOpgehaaldAsync(auto.Id))
         {
             auto.Status = AutoStatus.Opgehaald;
+        }
+        else
+        {
+            ResultMessage = "Er is iets misgegaan.";
+        }
+        StateHasChanged();
+    }
+    
+    private async Task SetSteekproefUitgevoerdAsync(Auto auto)
+    {
+        ResultMessage = null;
+        if (await agent.SetSteekproefUitgevoerdAsync(auto.Id))
+        {
+            auto.Status = AutoStatus.Afgemeld;
         }
         else
         {

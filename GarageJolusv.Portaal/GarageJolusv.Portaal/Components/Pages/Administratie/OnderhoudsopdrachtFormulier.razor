@@ -3,7 +3,7 @@
 @rendermode InteractiveServer
 <h3>Onderhoudsopdracht Formulier</h3>
 
-<EditForm Model="Onderhoudsopdracht" OnValidSubmit="Submit" FormName="ImportForm" class="container mt-4">
+<EditForm Model="Onderhoudsopdracht" OnValidSubmit="SubmitAsync" FormName="ImportForm" class="container mt-4">
     <DataAnnotationsValidator/>
     <div class="mb-3 kenteken-input">
         <ValidationMessage For="() => Onderhoudsopdracht!.Kenteken" class="text-danger"/>
@@ -13,10 +13,10 @@
         </label>
     </div>
     <div class="mb-3 eigenaar-input">
-        <ValidationMessage For="() => Onderhoudsopdracht!.NaamEigenaar" class="text-danger"/>
+        <ValidationMessage For="() => Onderhoudsopdracht!.NaamBestuurder" class="text-danger"/>
         <label class="form-label d-block">
-            Naam van eigenaar:
-            <InputText @bind-Value="Onderhoudsopdracht!.NaamEigenaar" class="form-control"/>
+            Naam van Bestuurder:
+            <InputText @bind-Value="Onderhoudsopdracht!.NaamBestuurder" class="form-control"/>
         </label>
     </div>
     <div class="mb-3 telefoonnummer-input">
@@ -24,6 +24,26 @@
         <label class="form-label d-block">
             Telefoonnummer:
             <InputText @bind-Value="Onderhoudsopdracht!.Telefoonnummer" class="form-control"/>
+        </label>
+    </div>
+    <div class="mb-3 adres-input">
+        <ValidationMessage For="() => Onderhoudsopdracht!.Adres" class="text-danger"/>
+        <label class="form-label d-block">
+            Adres:
+            <InputText @bind-Value="Onderhoudsopdracht!.Adres" class="form-control"/>
+        </label>
+    </div>
+    <div class="mb-3 leasebedrijf-input">
+        <ValidationMessage For="() => Onderhoudsopdracht!.LeaseBedrijfId" class="text-danger"/>
+        <label class="form-label d-block">
+            Leasebedrijf:
+            <InputSelect @bind-Value="Onderhoudsopdracht!.LeaseBedrijfId" class="form-control">
+                <option value="">Auto hoort niet bij een leasebedrijf</option>
+                @foreach (var leaseBedrijf in LeaseBedrijven.OrderBy(lb => lb.Naam))
+                {
+                    <option value="@leaseBedrijf.Id">@leaseBedrijf.Naam</option>
+                }
+            </InputSelect>
         </label>
     </div>
     <div class="mb-3 kilometerstand-input">
@@ -70,7 +90,7 @@
         <ValidationMessage For="() => Onderhoudsopdracht!.IsApkKeuring" class="text-danger"/>
         <label class="form-label d-block">
             Is APK keuring:
-            <InputCheckbox @bind-Value="Onderhoudsopdracht!.IsApkKeuring" class="form-control"/>
+            <InputCheckbox @bind-Value="Onderhoudsopdracht!.IsApkKeuring"/>
         </label>
     </div>
     <button type="submit" class="btn btn-primary">Invoeren</button>

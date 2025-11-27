@@ -1,4 +1,5 @@
 namespace GarageJolusv.AutoAdministratieService.Models;
+using ApiAutoStatus = GarageJolusv.CommunicationModels.AutoAdministratieService.Models.AutoStatus;
 
 public enum AutoStatus
 {
@@ -10,4 +11,11 @@ public enum AutoStatus
     BestuurderGebeld,
     Opgehaald,
     InSysteem
+}
+
+public static class AutoStatusExtensions
+{
+    public static ApiAutoStatus ToApiStatus(this AutoStatus s){
+        return (ApiAutoStatus) (int) s;
+    }
 }

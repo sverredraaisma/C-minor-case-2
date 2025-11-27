@@ -4,6 +4,7 @@ using GarageJolusv.AutoAdministratieService.Repositories;
 using GarageJolusv.AutoAdministratieService.Services;
 using GarageJolusv.CommunicationModels.AutoAdministratieService.Commands.Onderhoudsopdracht;
 using Microsoft.AspNetCore.Mvc;
+using AutoDTO = GarageJolusv.CommunicationModels.AutoAdministratieService.Models.Auto;
 
 namespace GarageJolusv.AutoAdministratieService.Controllers;
 
@@ -32,7 +33,23 @@ public class AutoController(
     }
     
     [HttpGet("GetAutosOpTerrein")]
-    public IEnumerable<Auto> GetAutosOpTerrein() => autoRepository.GetAutosOpTerrein();
+    public IEnumerable<AutoDTO> GetAutosOpTerrein() => autoRepository.GetAutosOpTerrein().Select(a => new AutoDTO
+    {
+        Id = a.Id,
+        Kenteken = a.Kenteken,
+        NaamBestuurder = a.NaamBestuurder,
+        Telefoonnummer = a.Telefoonnummer,
+        Status = a.Status.ToApiStatus(),
+        LeaseBedrijf = a.LeaseBedrijf?.Naam,
+        Adres = a.Adres
+    });
+    
+    [HttpPost("{id:guid}/SteekproefUitgevoerd")]
+    public async Task SteekproefUitgevoerd([FromRoute] Guid id)
+    {
+        autoRepository.UpdateAutoStatus(id, AutoStatus.Afgemeld);
+        await autoPublisher.PublishStatusChanged(id, AutoStatus.Afgemeld);
+    }
     
     [HttpPost("{id:guid}/BestuurderGebeld")]
     public async Task AutoBestuurderGebeld([FromRoute] Guid id)

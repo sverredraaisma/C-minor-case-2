@@ -12,8 +12,8 @@ public class OnderhoudsopdrachtPublisher(INijntjePublisher publisher) : IOnderho
         {
             AutoId = auto.Id,
             Kenteken = auto.Kenteken,
-            NaamEigenaar = auto.NaamEigenaar,
-            Telefoonnummer = auto.Telefoonnummer,
+            NaamEigenaar = auto.LeaseBedrijf?.Naam ?? auto.NaamBestuurder,
+            Telefoonnummer = auto.LeaseBedrijf?.Telefoonnummer ?? auto.Telefoonnummer,
             Kilometerstand = opdracht.Kilometerstand,
             IsApkKeuring = opdracht.IsApkKeuring,
             Merk = opdracht.Merk,

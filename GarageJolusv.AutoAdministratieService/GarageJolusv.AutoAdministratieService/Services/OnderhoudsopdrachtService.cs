@@ -7,6 +7,7 @@ namespace GarageJolusv.AutoAdministratieService.Services;
 
 public class OnderhoudsopdrachtService(
     IAutoRepository autoRepository,
+    ILeaseBedrijfRepository leaseBedrijfRepository,
     IOnderhoudsopdrachtPublisher publisher,
     IAutoPublisher autoPublisher
 ) : IOnderhoudsopdrachtService
@@ -14,14 +15,24 @@ public class OnderhoudsopdrachtService(
     public async Task<string> HandleNewOnderhoudsopdrachtRequest(CreateOnderhoudsopdracht command)
     {
         string message;
+        var leaseBedrijf = command.LeaseBedrijfId != null ? 
+            leaseBedrijfRepository.GetLeaseBedrijfById(command.LeaseBedrijfId.Value)
+            : null;
+        
         var auto = autoRepository.GetAutoByKenteken(command.Kenteken);
-        if (auto == null || auto.NaamEigenaar != command.NaamEigenaar || auto.Telefoonnummer != command.Telefoonnummer)
+        if (auto == null || 
+            !auto.NaamBestuurder.Equals(command.NaamEigenaar, StringComparison.InvariantCultureIgnoreCase) || 
+            !auto.Telefoonnummer.Equals(command.Telefoonnummer, StringComparison.InvariantCultureIgnoreCase) || 
+            !auto.Adres.Equals(command.Adres, StringComparison.InvariantCultureIgnoreCase) ||
+            auto.LeaseBedrijf != leaseBedrijf)
         {
             auto = new Auto
             {
-                NaamEigenaar = command.NaamEigenaar,
+                NaamBestuurder = command.NaamEigenaar,
                 Kenteken = command.Kenteken,
-                Telefoonnummer = command.Telefoonnummer
+                Telefoonnummer = command.Telefoonnummer,
+                Adres = command.Adres,
+                LeaseBedrijf = leaseBedrijf
             };
             autoRepository.AddAuto(auto);
             

@@ -1,12 +1,13 @@
 using System.Text;
 using GarageJolusv.AutoAdministratieService.Controllers;
-using GarageJolusv.AutoAdministratieService.Models;
 using GarageJolusv.AutoAdministratieService.Publishers;
 using GarageJolusv.AutoAdministratieService.Repositories;
 using GarageJolusv.AutoAdministratieService.Services;
 using GarageJolusv.CommunicationModels.AutoAdministratieService.Commands.Onderhoudsopdracht;
 using GarageJolusv.CommunicationModels.AutoAdministratieService.Models;
 using Moq;
+using Auto = GarageJolusv.AutoAdministratieService.Models.Auto;
+using ApiAuto = GarageJolusv.CommunicationModels.AutoAdministratieService.Models.Auto;
 using AutoStatus = GarageJolusv.AutoAdministratieService.Models.AutoStatus;
 
 namespace GarageJolusv.AutoAdministratieService.Test.Controllers;
@@ -18,10 +19,14 @@ public class AutoControllerTests
     private readonly Mock<IAutoPublisher> _autoPublisherMock = new();
     
     [Fact]
-    public void GetAutosOpTerrein_ShouldReturnListOfAutosFromRepository()
+    public void GetAutosOpTerrein_ShouldReturnListOfAutosFromRepositoryAsApiAutos()
     {
         // Arrange
-        var listOfAutos = new List<Auto>();
+        var listOfAutos = new List<Auto>
+        {
+            new(){Id = Guid.NewGuid(), NaamBestuurder = "Luuk", Kenteken = "123456789", Telefoonnummer = "0612345678", Adres = "adres"},
+            new(){Id = Guid.NewGuid(), NaamBestuurder = "Sverre", Kenteken = "987654321", Telefoonnummer = "0687654321", Adres = "adres2"}
+        };
         _autoRepositoryMock.Setup(ar => ar.GetAutosOpTerrein()).Returns(listOfAutos);
         var sut = new AutoController(_autoRepositoryMock.Object, _serviceMock.Object, _autoPublisherMock.Object);
         
@@ -29,7 +34,8 @@ public class AutoControllerTests
         var result = sut.GetAutosOpTerrein();
         
         // Assert
-        Assert.Equal(listOfAutos, result);
+        Assert.IsAssignableFrom<IEnumerable<ApiAuto>>(result);
+        Assert.Equal(listOfAutos.Select(a => a.Id), result.Select(a => a.Id));
     }
 
     [Fact]
@@ -46,7 +52,8 @@ public class AutoControllerTests
             Merk = "Honda",
             MotorType = MotorTypes.Benzine,
             Onderhoudsomschrijving = "Test opdracht.",
-            Type = "cb500x"
+            Type = "cb500x",
+            Adres = "adres"
         };
         var sut = new AutoController(_autoRepositoryMock.Object, _serviceMock.Object, _autoPublisherMock.Object);
         sut.ModelState.AddModelError("Kenteken", "Kenteken is ongeldig.");
@@ -73,7 +80,8 @@ public class AutoControllerTests
             Merk = "Honda",
             MotorType = MotorTypes.Benzine,
             Onderhoudsomschrijving = "Test opdracht.",
-            Type = "cb500x"
+            Type = "cb500x",
+            Adres = "adres"
         };
         var sut = new AutoController(_autoRepositoryMock.Object, _serviceMock.Object, _autoPublisherMock.Object);
         _serviceMock.Setup(s => s.HandleNewOnderhoudsopdrachtRequest(command))
@@ -124,5 +132,24 @@ public class AutoControllerTests
             It.IsAny<Guid>()
         ));
         _autoRepositoryMock.Verify(m => m.UpdateAutoStatus(autoId, AutoStatus.InSysteem));
+    }
+    
+    [Fact]
+    public async Task SteekproefUitgevoerd_ShouldUpdateAutoStatus_WhenCalled()
+    {
+        // Arrange
+        var autoId = Guid.NewGuid();
+        var sut = new AutoController(_autoRepositoryMock.Object, _serviceMock.Object, _autoPublisherMock.Object);
+        
+        // Act
+        await sut.SteekproefUitgevoerd(autoId);
+        
+        // Assert
+        _autoPublisherMock.Verify(m => m.PublishStatusChanged(
+            autoId,
+            AutoStatus.Afgemeld,
+            It.IsAny<Guid>()
+        ));
+        _autoRepositoryMock.Verify(m => m.UpdateAutoStatus(autoId, AutoStatus.Afgemeld));
     }
 }

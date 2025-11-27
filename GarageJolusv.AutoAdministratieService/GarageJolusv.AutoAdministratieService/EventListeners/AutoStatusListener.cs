@@ -12,6 +12,13 @@ public class AutoStatusListener(
     IAutoRepository repository,
     IAutoPublisher publisher )
 {
+    [Handler("GarageJolusv.OnderhoudService.OnderhoudsopdrachtGestart")]
+    public async Task HandleOnderhoudsopdrachtGestart(OnderhoudsopdrachtGestart @event)
+    {
+        repository.UpdateAutoStatus(@event.autoId, AutoStatus.InOnderhoudGenomen);
+        await publisher.PublishStatusChanged(@event.autoId, AutoStatus.InOnderhoudGenomen, @event.CorrelationId);
+    }
+    
     [Handler("GarageJolusv.OnderhoudService.OnderhoudsopdrachtAfgerond.Apk")]
     public async Task HandleOnderhoudAfgerondApk(OnderhoudsopdrachtAfgerond @event)
     {

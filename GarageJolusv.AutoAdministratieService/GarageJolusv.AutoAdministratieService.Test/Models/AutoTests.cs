@@ -11,9 +11,10 @@ public class AutoTests
         var auto = new Auto
         {
             Id = Guid.NewGuid(),
-            NaamEigenaar = "Test",
+            NaamBestuurder = "Test",
             Kenteken = "123456",
             Telefoonnummer = "0612345678",
+            Adres = "adres"
         };
 
         // Assert

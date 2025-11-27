@@ -1,3 +1,4 @@
+using System.Globalization;
 using Bunit;
 using GarageJolusv.Portaal.Agents;
 using GarageJolusv.Portaal.Components.Pages.Onderhoud;
@@ -605,6 +606,8 @@ public class OnderhoudUitvoeringDetailsTests: TestContext
     [Fact]
     public void Should_Display_CorrectSum()
     {
+        var original = CultureInfo.DefaultThreadCurrentCulture;
+        CultureInfo.DefaultThreadCurrentCulture = new CultureInfo("nl-NL");
         var werkzaamheidId = Guid.NewGuid();
         _onderhoudAgentMock
             .Setup(x => x.GetOnderhoudsopdrachtAsync(It.IsAny<Guid>()))

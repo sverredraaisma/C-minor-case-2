@@ -9,7 +9,7 @@ services:
     ports:
       - "54321:5432"
     volumes:
-      - onderhoud-data:/var/lib/postgresql/data
+      - onderhoud-data:/var/lib/postgresql
     networks:
       - onderhoud-net
 

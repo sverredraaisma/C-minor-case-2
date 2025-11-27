@@ -1,0 +1,167 @@
+@page "/Onderhoud/{kenteken}/{autoId}"
+@using GarageJolusv.Portaal.Models.Onderhoud
+@rendermode InteractiveServer
+
+<PageTitle>Onderhoud @Kenteken</PageTitle>
+@if (Onderhoudsopdracht is null || Werkzaamheden is null)
+{
+    <div class="spinner-border"></div>
+}
+else
+{
+    <div class="container py-4">
+        <div class="mb-4">
+            <h3 class="fw-bold">Onderhoud @Kenteken</h3>
+                <table class="table table-sm table-bordered text-center align-middle">
+                    <thead class="table-light">
+                    <tr>
+                        <th>Kenteken</th>
+                        <th>Kilometerstand</th>
+                        <th>APK Keuring</th>
+                        <th>Merk</th>
+                        <th>Type</th>
+                        <th>Motor</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr class="details-table-body">
+                        <td class="kenteken-row">@Kenteken</td>
+                        <td class="kilometerstand-row">
+                            <div class="d-flex gap-2">
+                                <InputNumber @bind-Value="Kilometerstand"
+                                             Min="0"
+                                             id="kilometerstand"
+                                             class="form-control" />
+
+                                <button class="btn btn-success"
+                                        @onclick="() => UpdateKilometerStand()">Update</button>
+                            </div>
+                        </td>
+                        <td class="apk-keuring-row">
+                            @if (Onderhoudsopdracht.IsApkKeuring)
+                            {
+                                <span class="badge bg-success">Ja</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">Nee</span>
+                            }
+                        </td>
+                        <td class="merk-row">@Onderhoudsopdracht.Merk</td>
+                        <td class="type-row">@Onderhoudsopdracht.Type</td>
+                        <td class="motortype-row">@Onderhoudsopdracht.MotorType</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        <div class="mb-4">
+            <h4>Onderhoudsbeschrijving</h4>
+            <p class="text-muted onderhouds-omschrijving">@Onderhoudsopdracht.Onderhoudsomschrijving</p>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Verricht Onderhoud</h5>
+                <div class="mb-0">
+                    <select class="form-select werkzaamheden-dropdown" @onchange="OnWerkzaamheidChanged">
+                        <option value="">-- Selecteer een werkzaamheid --</option>
+                        @foreach (var werkzaamheid in Werkzaamheden
+                                      .Where(w => Onderhoudsopdracht.Werkzaamheden.All(ow => ow.Id != w.Id) || w.PerUur))
+                        {
+                            <option value="@werkzaamheid.Id">@werkzaamheid.Naam (@werkzaamheid.Prijs)</option>
+                        }
+                    </select>
+                </div>
+                @if (SelectedWerkzaamheid?.PerUur == true)
+                {
+                    <button class="btn btn-primary btn-sm add-uurtarief-werkzaamheid"
+                            @onclick="() => modalRef?.Show()">Voeg toe</button>
+                }
+                else
+                {
+                    <button class="btn btn-primary btn-sm add-standaard-werkzaamheid"
+                            disabled=@(SelectedWerkzaamheid is null)
+                            @onclick="() => VoegWerkzaamheidToe()">Voeg toe</button>
+                }
+            </div>
+
+            <ul class="list-group list-group-flush">
+                @foreach (var werkzaamheid in Onderhoudsopdracht.Werkzaamheden)
+                {
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>@werkzaamheid.Naam</span>
+                        <span class="fw-bold">€ @werkzaamheid.Prijs</span>
+                    </li>
+                }
+                @foreach (var uurtariefWerkzaamheid in Onderhoudsopdracht.UurtariefWerkzaamheden)
+                {
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>@uurtariefWerkzaamheid.beschrijving</span>
+                        <span>
+                            <bold>Duur @uurtariefWerkzaamheid.Uren:@uurtariefWerkzaamheid.Minuten</bold>
+                        </span>
+                        <span class="fw-bold">€ @uurtariefWerkzaamheid.Prijs()</span>
+                    </li>
+                }
+            </ul>
+        </div>
+        
+        <div class="row">
+            <!-- Eigenaar -->
+            <div class="col-md-6 mb-4">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <h5 class="mb-0">Eigenaar Details</h5>
+                    </div>
+
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Naam</label>
+                            <p class="form-control-plaintext naam-eigenaar">@Onderhoudsopdracht.NaamEigenaar</p>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Telefoonnummer</label>
+                            <p class="form-control-plaintext telefoonnummer-eigenaar">@Onderhoudsopdracht.Telefoonnummer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 mb-4">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <h5 class="mb-0">Afronding</h5>
+                    </div>
+
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Totaal</label>
+                            <p class="form-control-plaintext totaal-kosten">€ 
+                                @(Onderhoudsopdracht.Werkzaamheden.Select(w => w.Prijs).Sum() +
+                                Onderhoudsopdracht.UurtariefWerkzaamheden.Select(uw => uw.Prijs()).Sum())</p>
+                        </div>
+
+                        <button class="btn btn-success w-100" 
+                                disabled=@(Onderhoudsopdracht.MonteurKilometerstand == 0)
+                                                                @onclick="() => AfrondenOnderhoudsopdracht(AutoId)">Afronden</button>
+                        @if (Onderhoudsopdracht.MonteurKilometerstand == 0)
+                        {
+                            <p class="alert alert-danger mt-3 result-message">Voeg kilometerstand toe</p>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+}
+@if (response != null)
+{
+    <p class="alert @(response.Success ? "alert-success" : "alert-danger") mt-3 result-message">@response.Message</p>
+}
+
+<UurtariefModal @ref="modalRef"
+                SelectedWerkzaamheid="SelectedWerkzaamheid"
+                OnAdd="HandleWerkzaamheidAdd" />

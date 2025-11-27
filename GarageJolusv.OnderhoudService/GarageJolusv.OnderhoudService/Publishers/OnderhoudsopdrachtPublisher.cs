@@ -13,18 +13,29 @@ public class OnderhoudsopdrachtPublisher : IOnderhoudsopdrachtPublisher
         _publisher = publisher;
     }
 
-    public async Task PublishOnderhoudsopdrachtAfgerond(Onderhoudsopdracht onderhoudsopdrachtd)
+    public async Task PublishOnderhoudsopdrachtAfgerond(Onderhoudsopdracht onderhoudsopdracht)
     {
         var onderhoudsopdrachtAfgerond = new OnderhoudsopdrachtAfgerond(Guid.NewGuid())
         {
-            AutoId = onderhoudsopdrachtd.AutoId,
-            Kenteken = onderhoudsopdrachtd.Kenteken,
-            NaamEigenaar = onderhoudsopdrachtd.NaamEigenaar,
-            Kilometerstand = onderhoudsopdrachtd.Kilometerstand,
+            AutoId = onderhoudsopdracht.AutoId,
+            Kenteken = onderhoudsopdracht.Kenteken,
+            NaamEigenaar = onderhoudsopdracht.NaamEigenaar,
+            Kilometerstand = onderhoudsopdracht.MonteurKilometerstand,
             Keuringsdatum = DateTime.UtcNow
         };
 
-        await _publisher.PublishAsync("GarageJolusv.OnderhoudService.OnderhoudsopdrachtAfgerond.Apk", onderhoudsopdrachtAfgerond);
+        if (onderhoudsopdracht.IsApkKeuring)
+        {
+            await _publisher.PublishAsync(
+                "GarageJolusv.OnderhoudService.OnderhoudsopdrachtAfgerond.Apk",
+                onderhoudsopdrachtAfgerond);
+        }
+        else
+        {
+            await _publisher.PublishAsync(
+                "GarageJolusv.OnderhoudService.OnderhoudsopdrachtAfgerond.Standaard",
+                onderhoudsopdrachtAfgerond);
+        }
     }
 
     public async Task PublishOnderhoudsopdrachtGestart(Guid autoId)

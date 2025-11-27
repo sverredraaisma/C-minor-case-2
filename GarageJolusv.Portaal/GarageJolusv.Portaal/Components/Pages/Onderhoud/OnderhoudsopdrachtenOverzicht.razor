@@ -15,11 +15,10 @@ else
             <thead class="table-dark">
                 <tr>
                     <th>Kenteken</th>
-                    <th>Naam Eigenaar</th>
-                    <th>Kilometerstand</th>
-                    
+                    <th>Motor</th>
+                    <th>Merk</th>
+                    <th>Type</th>
                     <th>Status</th>
-                    <th>Monteur Kilometerstand</th>
                     <th>Acties</th>
                 </tr>
             </thead>
@@ -28,21 +27,20 @@ else
                 {
                     <tr>
                         <td>@opdracht.Kenteken</td>
-                        <td>@opdracht.NaamEigenaar</td>
-                        <td>@opdracht.Kilometerstand</td>
+                        <td>@opdracht.MotorType</td>
+                        <td>@opdracht.Merk</td>
+                        <td>@opdracht.Type</td>
                         <td>@opdracht.Status</td>
-                        <td>@(opdracht.MonteurKilometerstand != 0 ? opdracht.MonteurKilometerstand.ToString() : "-")</td>
-
                         <td>
                             @if (opdracht.Status == "InUitvoering")
                             {
-                                <button class="btn btn-primary" @onclick="() => AfrondenOnderhoudsopdracht(opdracht.AutoId)">
-                                    Afronden
+                                <button class="btn btn-primary" @onclick="() => HandleNavigateToOnderhoud(opdracht.AutoId, opdracht.Kenteken)">
+                                    Beheer
                                 </button>
                             }
                             else if (opdracht.Status == "NietGestart")
                             {
-                                <button class="btn btn-success" @onclick="() => ShowKilometerstandInvoer(opdracht.AutoId)">
+                                <button class="btn btn-success" @onclick="() => StartenOnderhoudsopdracht(opdracht.AutoId)">
                                     Starten
                                 </button>
                             }
@@ -53,42 +51,4 @@ else
         </table>
     </div>
 }
-@if (response != null)
-{
-    <p class="alert @(response.Success ? "alert-success" : "alert-danger") mt-3 result-message">@response.Message</p>
-}
 
-
-
-@if (showKilometerstandInvoer)
-{
-    <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <EditForm Model="onderhoudsopdrachtStartModel" OnValidSubmit="StartenOnderhoudsopdracht" FormName="StartenOnderhoudsopdrachtForm">
-                    <DataAnnotationsValidator />
-                    <div class="modal-header">
-                        <h5 class="modal-title">Onderhoudsopdracht Starten</h5>
-                        <button type="button" class="btn-close" @onclick="HideKilometerstandInvoer"></button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="mb-3 kilometerstand-input">
-                            <ValidationMessage For="() => onderhoudsopdrachtStartModel.Kilometerstand" class="text-danger" />
-                            <label for="kilometerstand" class="form-label d-block">
-                                Kilometerstand:
-                                <InputNumber @bind-Value="onderhoudsopdrachtStartModel.Kilometerstand"
-                                             class="form-control"
-                                             id="kilometerstand"
-                                             placeholder="Voer kilometerstand in" />
-                            </label>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" @onclick="HideKilometerstandInvoer">Annuleren</button>
-                        <button type="submit" class="btn btn-success">Starten</button>
-                    </div>
-                </EditForm>
-            </div>
-        </div>
-    </div>
-}

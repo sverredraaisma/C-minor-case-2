@@ -27,7 +27,7 @@ services:
       Nijntje_Password: "guest"
       
       Keuringsinstantie:Kvk: "30135370"
-      Keuringsinstantie:GarageNaam: "Garage Voorbeeld B.V"
+      Keuringsinstantie:GarageNaam: "Garage Jolusv B.V"
       Keuringsinstantie:GaragePlaats:  "Wijk bij Voorbeeld"
       
       VerzoekenPath: "./registratie-verzoeken"
@@ -43,7 +43,7 @@ services:
 
 volumes:
   rdw-data:
-    
+
 networks:
   rdw-net:
   rabbitmq:

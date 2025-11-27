@@ -1,4 +1,5 @@
 ﻿using GarageJolusv.CommunicationModels.AutoAdministratieService.Events;
+using GarageJolusv.CommunicationModels.AutoAdministratieService.Models;
 using GarageJolusv.OnderhoudService.Models;
 using GarageJolusv.OnderhoudService.Services;
 using Nijntje.Builder;
@@ -26,7 +27,14 @@ public class OnderhoudspdrachtEventListener
             AutoId = onderhoudsopdrachtSubmitted.AutoId,
             Kenteken = onderhoudsopdrachtSubmitted.Kenteken,
             NaamEigenaar = onderhoudsopdrachtSubmitted.NaamEigenaar,
-            Kilometerstand = onderhoudsopdrachtSubmitted.Kilometerstand
+            Kilometerstand = onderhoudsopdrachtSubmitted.Kilometerstand,
+            Telefoonnummer = onderhoudsopdrachtSubmitted.Telefoonnummer,
+            Merk = onderhoudsopdrachtSubmitted.Merk,
+            Type = onderhoudsopdrachtSubmitted.Type,
+            MotorType = onderhoudsopdrachtSubmitted.MotorType.ToString(),
+            Onderhoudsomschrijving = onderhoudsopdrachtSubmitted.Onderhoudsomschrijving,
+            IsApkKeuring = onderhoudsopdrachtSubmitted.IsApkKeuring,
+            InsertedAt = DateTime.Now.ToUniversalTime(),
         };
 
         _onderhoudsopdrachtService.CreateOnderhoudsopdracht(onderhoudsopdracht);

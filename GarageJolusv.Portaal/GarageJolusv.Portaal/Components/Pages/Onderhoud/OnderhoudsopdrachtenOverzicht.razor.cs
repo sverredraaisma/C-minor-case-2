@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Components;
 
 namespace GarageJolusv.Portaal.Components.Pages.Onderhoud;
 
-public partial class OnderhoudsopdrachtenOverzicht(IOnderhoudAgent onderhoudAgent) : ComponentBase
+public partial class OnderhoudsopdrachtenOverzicht(IOnderhoudAgent onderhoudAgent, NavigationManager Navigation) : ComponentBase
 {
     private readonly IOnderhoudAgent _onderhoudAgent = onderhoudAgent;
 
@@ -14,7 +14,6 @@ public partial class OnderhoudsopdrachtenOverzicht(IOnderhoudAgent onderhoudAgen
 
 
     private bool showKilometerstandInvoer = false;
-    private Guid selectedAutoId;
     private StartenOnderhoudsopdrachtModel onderhoudsopdrachtStartModel = new();
 
     protected override async Task OnInitializedAsync()
@@ -22,36 +21,20 @@ public partial class OnderhoudsopdrachtenOverzicht(IOnderhoudAgent onderhoudAgen
         onderhoudsopdrachten = await _onderhoudAgent.GetAllOnderhoudsopdrachtenAsync();
     }
 
-    private async Task AfrondenOnderhoudsopdracht(Guid autoId)
+    private void HandleNavigateToOnderhoud(Guid autoId, string kenteken)
     {
-        response = await _onderhoudAgent.AfrondenOnderhoudsopdrachtAsync(autoId);
-
-        onderhoudsopdrachten = await _onderhoudAgent.GetAllOnderhoudsopdrachtenAsync();
-        StateHasChanged();
+        var id = autoId.ToString();
+        Navigation.NavigateTo($"/Onderhoud/{kenteken}/{id}", replace: true);
     }
-
-    protected async Task StartenOnderhoudsopdracht()
+    
+    protected async Task StartenOnderhoudsopdracht(Guid autoId)
     {
         response = await _onderhoudAgent.StartenOnderhoudsopdrachtAsync(
-            selectedAutoId,
+            autoId,
             Convert.ToUInt32(onderhoudsopdrachtStartModel.Kilometerstand));
         onderhoudsopdrachten = await _onderhoudAgent.GetAllOnderhoudsopdrachtenAsync();
 
-        await HideKilometerstandInvoer();
         StateHasChanged();
     }
 
-    private async Task ShowKilometerstandInvoer(Guid autoId)
-    {
-        selectedAutoId = autoId;
-        showKilometerstandInvoer = true;
-        await InvokeAsync(StateHasChanged);
-    }
-
-    private async Task HideKilometerstandInvoer()
-    {
-        selectedAutoId = Guid.Empty;
-        showKilometerstandInvoer = false;
-        await InvokeAsync(StateHasChanged);
-    }
 }

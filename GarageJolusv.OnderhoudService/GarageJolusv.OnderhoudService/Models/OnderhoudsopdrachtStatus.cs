@@ -1,4 +1,5 @@
-﻿namespace GarageJolusv.OnderhoudService;
+﻿// Stryker disable all
+namespace GarageJolusv.OnderhoudService;
 
 public enum OnderhoudsopdrachtStatus
 {

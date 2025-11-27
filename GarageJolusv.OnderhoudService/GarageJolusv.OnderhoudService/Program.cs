@@ -1,4 +1,5 @@
 // Stryker disable all
+using GarageJolusv.OnderhoudService.EFMappings;
 using GarageJolusv.OnderhoudService.Publishers;
 using GarageJolusv.OnderhoudService.Repositories;
 using GarageJolusv.OnderhoudService.Services;
@@ -20,7 +21,8 @@ builder.Services.AddOpenApi();
 builder.Services.AddSwaggerGen();
 
 builder.Services.AddTransient<IOnderhoudsopdrachtService, OnderhoudsopdrachtService>();
-builder.Services.AddTransient<IOnderhoudsopdrachtRepository, OnderhoudsopdrachtRepository>();
+builder.Services.AddTransient<IWerkzaamheidService, WerkzaamheidService>();
+builder.Services.AddTransient<IOnderhoudRepository, OnderhoudRepository>();
 builder.Services.AddTransient<IOnderhoudsopdrachtPublisher, OnderhoudsopdrachtPublisher>();
 
 var connectionString =
@@ -41,10 +43,10 @@ Policy policy = Policy
 
 policy.Execute(() =>
 {
-    // Ensure database is created
     using var scope = app.Services.CreateScope();
     var context = scope.ServiceProvider.GetRequiredService<OnderhoudDbContext>();
     context.Database.EnsureCreated();
+    DbInitialiser.Initialize(context);
 });
 
 // Configure the HTTP request pipeline.

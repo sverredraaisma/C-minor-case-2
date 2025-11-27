@@ -4,6 +4,6 @@ namespace GarageJolusv.OnderhoudService.Publishers;
 
 public interface IOnderhoudsopdrachtPublisher
 {
-    Task PublishOnderhoudsopdrachtAfgerond(Onderhoudsopdracht onderhoudsopdrachtd);
+    Task PublishOnderhoudsopdrachtAfgerond(Onderhoudsopdracht onderhoudsopdracht);
     Task PublishOnderhoudsopdrachtGestart(Guid autoId);
 }

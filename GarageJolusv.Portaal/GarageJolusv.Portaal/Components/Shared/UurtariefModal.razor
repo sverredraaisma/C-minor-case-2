@@ -1,0 +1,55 @@
+@using GarageJolusv.Portaal.Models.Onderhoud
+@if (IsVisible && SelectedWerkzaamheid != null)
+{
+    <div class="modal fade show d-block" tabindex="-1" role="dialog" aria-modal="true"
+         style="background-color: rgba(0,0,0,0.5);" @onclick="OnBackdropClick">
+        <div class="modal-dialog modal-dialog-centered" role="document" @onclick:stopPropagation="true">
+            <div class="modal-content shadow-lg">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        @SelectedWerkzaamheid.Naam
+                        <small class="text-muted d-block fs-6">
+                            €@SelectedWerkzaamheid.Prijs/uur
+                        </small>
+                    </h5>
+                </div>
+
+                <div class="modal-body">
+                    <EditForm Model="_model" OnValidSubmit="OnSubmit">
+                        <DataAnnotationsValidator />
+
+                        <div class="mb-3">
+                            <label class="form-label">Beschrijving</label>
+                            <InputTextArea class="form-control"
+                                           @bind-Value="_model.beschrijving"
+                                           rows="3" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Duur</label>
+
+                            <div class="input-group" style="max-width: 260px;">
+                                <InputNumber class="form-control"
+                                             @bind-Value="_model.Uren"
+                                             Min="0" />
+                                <span class="input-group-text">uur</span>
+
+                                <InputNumber class="form-control"
+                                             @bind-Value="_model.Minuten"
+                                             Min="0" Max="59" />
+                                <span class="input-group-text">min</span>
+                            </div>
+                        </div>
+
+                        <div class="text-end">
+                            <button type="submit" class="btn btn-primary">
+                                Voeg toe
+                            </button>
+                        </div>
+                    </EditForm>
+                </div>
+
+            </div>
+        </div>
+    </div>
+}

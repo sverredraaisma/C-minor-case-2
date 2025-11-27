@@ -8,11 +8,11 @@ namespace GarageJolusv.OnderhoudService.Services;
 
 public class OnderhoudsopdrachtService : IOnderhoudsopdrachtService
 {
-    private readonly IOnderhoudsopdrachtRepository _repository;
+    private readonly IOnderhoudRepository _repository;
     private readonly IOnderhoudsopdrachtPublisher _publisher;
     private readonly ILogger<OnderhoudsopdrachtService> _logger;
 
-    public OnderhoudsopdrachtService(IOnderhoudsopdrachtRepository repository, IOnderhoudsopdrachtPublisher publisher, ILogger<OnderhoudsopdrachtService> logger)
+    public OnderhoudsopdrachtService(IOnderhoudRepository repository, IOnderhoudsopdrachtPublisher publisher, ILogger<OnderhoudsopdrachtService> logger)
     {
         _repository = repository;
         _publisher = publisher;
@@ -30,6 +30,11 @@ public class OnderhoudsopdrachtService : IOnderhoudsopdrachtService
     public IEnumerable<Onderhoudsopdracht> GetAllOnderhoudsopdrachten()
     {
         return _repository.GetAll();
+    }
+    
+    public Onderhoudsopdracht GetById(Guid id)
+    {
+        return _repository.GetByAutoId(id);
     }
 
     public async Task<Response> OnderhoudsOpdrachtAfronden(Guid autoId)
@@ -56,7 +61,6 @@ public class OnderhoudsopdrachtService : IOnderhoudsopdrachtService
         var onderhoudsopdracht = _repository.GetByAutoId(autoId)
             ?? throw new KeyNotFoundException($"Onderhoudsopdracht with AutoId {autoId} not found.");
 
-        onderhoudsopdracht.MonteurKilometerstand = opdrachtStarten.MonteurKilometerstand;
         onderhoudsopdracht.Status = OnderhoudsopdrachtStatus.InUitvoering;
 
         await _repository.UpdateAsync(onderhoudsopdracht);
@@ -67,5 +71,34 @@ public class OnderhoudsopdrachtService : IOnderhoudsopdrachtService
             Message = "Onderhoudsopdracht gestart voor: " + onderhoudsopdracht.Kenteken,
             Success = true
         };
+    }
+
+    public async Task<Response> StartGegevensToevoegen(Guid autoId, OnderhoudsopdrachtStarten opdrachtStarten)
+    {
+        ArgumentNullException.ThrowIfNull(opdrachtStarten);
+
+        var onderhoudsopdracht = _repository.GetByAutoId(autoId)
+                                 ?? throw new KeyNotFoundException($"Onderhoudsopdracht with AutoId {autoId} not found.");
+
+        onderhoudsopdracht.MonteurKilometerstand = opdrachtStarten.MonteurKilometerstand;
+        _logger.LogInformation("Adding kilometers");
+        await _repository.UpdateAsync(onderhoudsopdracht);
+        await _publisher.PublishOnderhoudsopdrachtGestart(autoId);
+
+        return new Response
+        {
+            Message = "Startgegevens toegevoegd voor: " + onderhoudsopdracht.Kenteken,
+            Success = true
+        };
+    }
+
+    public void AddWerkzaamheidToOnderhoudsOpdracht(Guid autoId, Guid werkzaamheidId)
+    {
+        _repository.AddWerkzaamheidToOnderhoudsOpdracht(autoId, werkzaamheidId);
+    }
+    
+    public void AddUurtariefWerkzaamheidToOnderhoudsOpdracht(AddUurtariefWerkzaamheidToOnderhoudsopdracht werkzaamheid)
+    {
+        _repository.AddUurtariefWerkzaamheidToOnderhoudsOpdracht(werkzaamheid);
     }
 }

@@ -1,3 +1,4 @@
+using GarageJolusv.CommunicationModels.AutoAdministratieService.Models;
 using GarageJolusv.OnderhoudService.Models;
 
 namespace GarageJolusv.OnderhoudsService.Test.Models;
@@ -19,7 +20,12 @@ public class OnderhoudopdrachtTests
             AutoId = autoId,
             Kenteken = kenteken,
             NaamEigenaar = eigenaarNaam,
-            Kilometerstand = kilometerteller
+            Kilometerstand = kilometerteller,
+            Telefoonnummer = null,
+            Merk = null,
+            Type = null,
+            MotorType = "",
+            Onderhoudsomschrijving = null
         };
 
         // Assert

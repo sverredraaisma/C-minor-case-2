@@ -1,4 +1,5 @@
 ﻿using Bunit;
+using GarageJolusv.CommunicationModels.AutoAdministratieService.Models;
 using GarageJolusv.CommunicationModels.OnderhoudService.Commands;
 using GarageJolusv.CommunicationModels.OnderhoudService.Models;
 using GarageJolusv.Portaal.Agents;
@@ -61,14 +62,24 @@ public class OnderhoudsopdrachtenOverzichtTests : TestContext
                 AutoId = Guid.NewGuid(),
                 Kenteken = "AA-123-BB",
                 NaamEigenaar = "John Doe",
-                Kilometerstand = 50000
+                Kilometerstand = 50000,
+                Telefoonnummer = null,
+                Merk = null,
+                Type = null,
+                MotorType = "",
+                Onderhoudsomschrijving = null
             },
             new()
             {
                 AutoId = Guid.NewGuid(),
                 Kenteken = "CC-456-DD",
                 NaamEigenaar = "Jane Smith",
-                Kilometerstand = 75000
+                Kilometerstand = 75000,
+                Telefoonnummer = null,
+                Merk = null,
+                Type = null,
+                MotorType = "",
+                Onderhoudsomschrijving = null
             }
         };
 
@@ -97,7 +108,12 @@ public class OnderhoudsopdrachtenOverzichtTests : TestContext
             AutoId = Guid.NewGuid(),
             Kenteken = "AA-123-BB",
             NaamEigenaar = "John Doe",
-            Kilometerstand = 50000
+            Kilometerstand = 50000,
+            Telefoonnummer = "0611876135",
+            Merk = "Volvo",
+            Type = "Kever",
+            MotorType = "Benzine",
+            Onderhoudsomschrijving = null
         };
 
         _onderhoudAgentMock
@@ -111,8 +127,9 @@ public class OnderhoudsopdrachtenOverzichtTests : TestContext
         // Assert
         var cells = cut.FindAll("tbody tr td");
         Assert.Equal("AA-123-BB", cells[0].TextContent.Trim());
-        Assert.Equal("John Doe", cells[1].TextContent.Trim());
-        Assert.Equal("50000", cells[2].TextContent.Trim());
+        Assert.Equal("Benzine", cells[1].TextContent.Trim());
+        Assert.Equal("Volvo", cells[2].TextContent.Trim());
+        Assert.Equal("Kever", cells[3].TextContent.Trim());
     }
 
     [Fact]
@@ -126,9 +143,13 @@ public class OnderhoudsopdrachtenOverzichtTests : TestContext
                 AutoId = Guid.NewGuid(),
                 Kenteken = "AA-123-BB",
                 NaamEigenaar = "John Doe",
-                Kilometerstand = 50000
-                ,
-                Status = "InUitvoering"
+                Kilometerstand = 50000,
+                Status = "InUitvoering",
+                Telefoonnummer = null,
+                Merk = null,
+                Type = null,
+                MotorType = "",
+                Onderhoudsomschrijving = null
             }
         };
 
@@ -142,137 +163,10 @@ public class OnderhoudsopdrachtenOverzichtTests : TestContext
 
         // Assert
         var button = cut.Find("button.btn-primary");
-        Assert.Equal("Afronden", button.TextContent.Trim());
+        Assert.Equal("Beheer", button.TextContent.Trim());
     }
 
-    [Fact]
-     public async Task AfrondenButton_ShouldCallAgent_WhenClicked()
-    {
-        // Arrange
-        var autoId = Guid.NewGuid();
-        var opdrachten = new List<Onderhoudsopdracht>
-        {
-            new()
-            {
-                AutoId = autoId,
-                Kenteken = "AA-123-BB",
-                NaamEigenaar = "John Doe",
-                Kilometerstand = 50000
-                ,
-                Status = "InUitvoering"
-            }
-        };
-
-        _onderhoudAgentMock
-            .Setup(x => x.GetAllOnderhoudsopdrachtenAsync())
-            .ReturnsAsync(opdrachten);
-
-        _onderhoudAgentMock
-            .Setup(x => x.AfrondenOnderhoudsopdrachtAsync(autoId))
-            .ReturnsAsync(new Response
-            {
-                Success = true,
-                Message = "Onderhoudsopdracht succesvol afgerond."
-            });
-
-        // Act
-        var cut = Render<OnderhoudsopdrachtenOverzicht>();
-        await cut.InvokeAsync(() => { });
-
-        var button = cut.Find("button.btn-primary");
-        button.Click();
-        await cut.InvokeAsync(() => { });
-
-        // Assert
-        _onderhoudAgentMock.Verify(x => x.AfrondenOnderhoudsopdrachtAsync(autoId), Times.Once);
-    }
-
-    [Fact]
-    public async Task Component_ShouldDisplaySuccessMessage_WhenAfrondenSucceeds()
-    {
-        // Arrange
-        var autoId = Guid.NewGuid();
-        var opdrachten = new List<Onderhoudsopdracht>
-        {
-            new()
-            {
-                AutoId = autoId,
-                Kenteken = "AA-123-BB",
-                NaamEigenaar = "John Doe",
-                Kilometerstand = 50000
-                ,
-                Status = "InUitvoering"
-            }
-        };
-
-        _onderhoudAgentMock
-            .Setup(x => x.GetAllOnderhoudsopdrachtenAsync())
-            .ReturnsAsync(opdrachten);
-
-        _onderhoudAgentMock
-            .Setup(x => x.AfrondenOnderhoudsopdrachtAsync(autoId))
-            .ReturnsAsync(new Response
-            {
-                Success = true,
-                Message = "Onderhoudsopdracht succesvol afgerond."
-            });
-
-        // Act
-        var cut = Render<OnderhoudsopdrachtenOverzicht>();
-        await cut.InvokeAsync(() => { });
-
-        var button = cut.Find("button.btn-primary");
-        button.Click();
-        await cut.InvokeAsync(() => { });
-
-        // Assert
-        var successMessage = cut.Find("p.alert-success");
-        Assert.Contains("Onderhoudsopdracht succesvol afgerond", successMessage.TextContent);
-    }
-
-    [Fact]
-    public async Task Component_ShouldDisplayErrorMessage_WhenAfrondenFails()
-    {
-        // Arrange
-        var autoId = Guid.NewGuid();
-        var opdrachten = new List<Onderhoudsopdracht>
-        {
-            new()
-            {
-                AutoId = autoId,
-                Kenteken = "AA-123-BB",
-                NaamEigenaar = "John Doe",
-                Kilometerstand = 50000
-                ,
-                Status = "InUitvoering"
-            }
-        };
-
-        _onderhoudAgentMock
-            .Setup(x => x.GetAllOnderhoudsopdrachtenAsync())
-            .ReturnsAsync(opdrachten);
-
-        _onderhoudAgentMock
-            .Setup(x => x.AfrondenOnderhoudsopdrachtAsync(autoId))
-            .ReturnsAsync(new Response
-            {
-                Success = false,
-                Message = "Fout bij het afronden van de onderhoudsopdracht."
-            });
-
-        // Act
-        var cut = Render<OnderhoudsopdrachtenOverzicht>();
-        await cut.InvokeAsync(() => { });
-
-        var button = cut.Find("button.btn-primary");
-        button.Click();
-        await cut.InvokeAsync(() => { });
-
-        // Assert
-        var errorMessage = cut.Find("p.alert-danger");
-        Assert.Contains("Fout bij het afronden van de onderhoudsopdracht", errorMessage.TextContent);
-    }
-
+    
     [Fact]
     public async Task Component_ShouldNotDisplayResultMessage_Initially()
     {
@@ -284,9 +178,13 @@ public class OnderhoudsopdrachtenOverzichtTests : TestContext
                 AutoId = Guid.NewGuid(),
                 Kenteken = "AA-123-BB",
                 NaamEigenaar = "John Doe",
-                Kilometerstand = 50000
-                ,
-                Status = "InUitvoering"
+                Kilometerstand = 50000,
+                Status = "InUitvoering",
+                Telefoonnummer = null,
+                Merk = null,
+                Type = null,
+                MotorType = "",
+                Onderhoudsomschrijving = null
             }
         };
 
@@ -315,7 +213,12 @@ public class OnderhoudsopdrachtenOverzichtTests : TestContext
                 Kenteken = "AA-123-BB",
                 NaamEigenaar = "John Doe",
                 Kilometerstand = 50000,
-                Status = "NietGestart"
+                Status = "NietGestart",
+                Telefoonnummer = null,
+                Merk = null,
+                Type = null,
+                MotorType = "",
+                Onderhoudsomschrijving = null
             }
         };
 
@@ -332,135 +235,5 @@ public class OnderhoudsopdrachtenOverzichtTests : TestContext
         Assert.Equal("Starten", button.TextContent.Trim());
     }
 
-    [Fact]
-    public async Task StartButton_ShouldShowModal_WhenClicked()
-    {
-        // Arrange
-        var opdrachten = new List<Onderhoudsopdracht>
-        {
-            new()
-            {
-                AutoId = Guid.NewGuid(),
-                Kenteken = "AA-123-BB",
-                NaamEigenaar = "John Doe",
-                Kilometerstand = 50000,
-                Status = "NietGestart"
-            }
-        };
 
-        _onderhoudAgentMock
-            .Setup(x => x.GetAllOnderhoudsopdrachtenAsync())
-            .ReturnsAsync(opdrachten);
-
-        // Act
-        var cut = Render<OnderhoudsopdrachtenOverzicht>();
-        await cut.InvokeAsync(() => { });
-
-        var button = cut.Find("button.btn-success");
-        button.Click();
-
-        // Assert
-        var modal = cut.Find("div.modal");
-        Assert.NotNull(modal);
-    }
-
-    [Fact]
-    public async Task StartenFlow_ShouldCallAgentAndDisplaySuccessMessage()
-    {
-        // Arrange
-        var autoId = Guid.NewGuid();
-        var opdrachten = new List<Onderhoudsopdracht>
-        {
-            new()
-            {
-                AutoId = autoId,
-                Kenteken = "AA-123-BB",
-                NaamEigenaar = "John Doe",
-                Kilometerstand = 50000,
-                Status = "NietGestart"
-            }
-        };
-
-        _onderhoudAgentMock
-            .Setup(x => x.GetAllOnderhoudsopdrachtenAsync())
-            .ReturnsAsync(opdrachten);
-
-        _onderhoudAgentMock
-            .Setup(x => x.StartenOnderhoudsopdrachtAsync(autoId, It.IsAny<uint>()))
-            .ReturnsAsync(new Response
-            {
-                Success = true,
-                Message = "Onderhoudsopdracht gestart."
-            });
-
-        // Act
-        var cut = Render<OnderhoudsopdrachtenOverzicht>();
-        await cut.InvokeAsync(() => { });
-
-        var button = cut.Find("button.btn-success");
-        button.Click();
-        await cut.InvokeAsync(() => { });
-
-        var input = cut.Find("#kilometerstand");
-        input.Change("12345");
-
-        var submit = cut.Find("div.modal-content button[type='submit']");
-        submit.Click();
-        await cut.InvokeAsync(() => { });
-
-        // Assert
-        _onderhoudAgentMock.Verify(x => x.StartenOnderhoudsopdrachtAsync(autoId, 12345u), Times.Once);
-
-        var successMessage = cut.Find("p.alert-success");
-        Assert.Contains("Onderhoudsopdracht gestart", successMessage.TextContent);
-    }
-
-    [Fact]
-    public async Task StartenFlow_ShouldDisplayErrorMessage_WhenStartFails()
-    {
-        // Arrange
-        var autoId = Guid.NewGuid();
-        var opdrachten = new List<Onderhoudsopdracht>
-        {
-            new()
-            {
-                AutoId = autoId,
-                Kenteken = "AA-123-BB",
-                NaamEigenaar = "John Doe",
-                Kilometerstand = 50000,
-                Status = "NietGestart"
-            }
-        };
-
-        _onderhoudAgentMock
-            .Setup(x => x.GetAllOnderhoudsopdrachtenAsync())
-            .ReturnsAsync(opdrachten);
-
-        _onderhoudAgentMock  
-            .Setup(x => x.StartenOnderhoudsopdrachtAsync(autoId, It.IsAny<uint>()))
-            .ReturnsAsync(new Response
-            {
-                Success = false,
-                Message = "Fout bij het starten van de onderhoudsopdracht."
-            });
-
-        // Act
-        var cut = Render<OnderhoudsopdrachtenOverzicht>();
-        await cut.InvokeAsync(() => { });
-
-        var button = cut.Find("button.btn-success");
-        button.Click();
-        await cut.InvokeAsync(() => { });
-
-        var input = cut.Find("#kilometerstand");
-        input.Change("54321");
-
-        var submit = cut.Find("div.modal-content button[type='submit']");
-        submit.Click();
-        await cut.InvokeAsync(() => { });
-
-        // Assert
-        var errorMessage = cut.Find("p.alert-danger");
-        Assert.Contains("Fout bij het starten van de onderhoudsopdracht", errorMessage.TextContent);
-    }
 }

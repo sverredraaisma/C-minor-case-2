@@ -19,4 +19,10 @@
       <ProjectReference Include="..\..\GarageJolusv.CommunicationModels\GarageJolusv.CommunicationModels\GarageJolusv.CommunicationModels.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+      <Compile Update="Components\Pages\Onderhoud\OnderhoudUitvoeringDetail.razor.cs">
+        <DependentUpon>OnderhoudUitvoeringDetail.razor.razor</DependentUpon>
+      </Compile>
+    </ItemGroup>
+
 </Project>

@@ -1,4 +1,5 @@
 
+using GarageJolusv.CommunicationModels.AutoAdministratieService.Models;
 using GarageJolusv.CommunicationModels.OnderhoudService.Events;
 using GarageJolusv.OnderhoudService.Models;
 using GarageJolusv.OnderhoudService.Publishers;
@@ -19,7 +20,14 @@ public class OnderhoudsopdrachtPublisherTests
             AutoId = Guid.Empty,
             Kenteken = "AA-BB-11",
             NaamEigenaar = "John Doe",
-            Kilometerstand = 75000
+            Kilometerstand = 75000,
+            MonteurKilometerstand = 75000,
+            Telefoonnummer = null,
+            Merk = null,
+            Type = null,
+            MotorType = "",
+            Onderhoudsomschrijving = null,
+            IsApkKeuring = true
         };
         var publisherMock = new Mock<INijntjePublisher>();
 
@@ -51,7 +59,12 @@ public class OnderhoudsopdrachtPublisherTests
             AutoId = Guid.NewGuid(),
             Kenteken = "EE-FF-33",
             NaamEigenaar = "Test User",
-            Kilometerstand = 100000
+            Kilometerstand = 100000,
+            Telefoonnummer = null,
+            Merk = null,
+            Type = null,
+            MotorType = "",
+            Onderhoudsomschrijving = null
         };
         var publisherMock = new Mock<INijntjePublisher>();
         var beforePublish = DateTime.UtcNow;
